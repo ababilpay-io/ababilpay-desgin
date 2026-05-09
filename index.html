@@ -1,1307 +1,2948 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>CirclePay — Product Documentation</title>
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet"/>
-<style>
-:root {
-  --bg:        #0A0E1A;
-  --surface:   #111827;
-  --surface2:  #1a2235;
-  --border:    #1f2d45;
-  --blue:      #3B82F6;
-  --blue-dim:  #1d4ed8;
-  --cyan:      #22D3EE;
-  --green:     #10B981;
-  --purple:    #A78BFA;
-  --orange:    #F59E0B;
-  --red:       #F87171;
-  --text:      #F1F5F9;
-  --muted:     #64748B;
-  --muted2:    #94A3B8;
-  --accent:    #3B82F6;
-  --glow:      rgba(59,130,246,0.15);
-}
-
-*{box-sizing:border-box;margin:0;padding:0;}
-
-body {
-  background: var(--bg);
-  color: var(--text);
-  font-family: 'DM Mono', monospace;
-  font-size: 14px;
-  line-height: 1.7;
-  display: flex;
-  min-height: 100vh;
-}
-
-/* ── Sidebar ─────────────────────────────────────── */
-#sidebar {
-  width: 260px;
-  min-height: 100vh;
-  background: var(--surface);
-  border-right: 1px solid var(--border);
-  display: flex;
-  flex-direction: column;
-  position: fixed;
-  top: 0; left: 0; bottom: 0;
-  z-index: 100;
-  overflow-y: auto;
-}
-
-.sidebar-logo {
-  padding: 28px 24px 20px;
-  border-bottom: 1px solid var(--border);
-}
-.logo-mark {
-  font-family: 'Syne', sans-serif;
-  font-size: 22px;
-  font-weight: 800;
-  color: var(--text);
-  letter-spacing: -0.5px;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-.logo-dot {
-  width: 28px; height: 28px;
-  background: var(--blue);
-  border-radius: 50%;
-  box-shadow: 0 0 16px var(--blue);
-  flex-shrink: 0;
-}
-.logo-version {
-  font-size: 10px;
-  color: var(--muted);
-  margin-top: 4px;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-}
-
-.sidebar-nav { padding: 16px 0; flex: 1; }
-
-.nav-section-label {
-  font-size: 9px;
-  text-transform: uppercase;
-  letter-spacing: 0.15em;
-  color: var(--muted);
-  padding: 12px 24px 6px;
-}
-
-.nav-item {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 9px 24px;
-  color: var(--muted2);
-  text-decoration: none;
-  font-size: 12px;
-  font-family: 'DM Mono', monospace;
-  transition: all 0.15s;
-  cursor: pointer;
-  border-left: 2px solid transparent;
-}
-.nav-item:hover { color: var(--text); background: var(--surface2); border-left-color: var(--border); }
-.nav-item.active { color: var(--blue); background: rgba(59,130,246,0.08); border-left-color: var(--blue); }
-.nav-item .nav-icon { font-size: 14px; width: 18px; text-align: center; }
-.nav-item .nav-num { font-size: 10px; color: var(--muted); margin-left: auto; }
-
-.sidebar-footer {
-  padding: 16px 24px;
-  border-top: 1px solid var(--border);
-  font-size: 11px;
-  color: var(--muted);
-}
-.sidebar-footer span { color: var(--blue); }
-
-/* ── Main ────────────────────────────────────────── */
-#main {
-  margin-left: 260px;
-  flex: 1;
-  max-width: calc(100% - 260px);
-}
-
-/* ── Hero ────────────────────────────────────────── */
-#hero {
-  background: linear-gradient(135deg, #0A0E1A 0%, #0d1829 50%, #0A0E1A 100%);
-  border-bottom: 1px solid var(--border);
-  padding: 80px 64px 64px;
-  position: relative;
-  overflow: hidden;
-}
-#hero::before {
-  content:'';
-  position:absolute; top:-120px; right:-120px;
-  width:500px; height:500px;
-  background: radial-gradient(circle, rgba(59,130,246,0.12) 0%, transparent 70%);
-  border-radius:50%;
-}
-#hero::after {
-  content:'';
-  position:absolute; bottom:-80px; left:20%;
-  width:300px; height:300px;
-  background: radial-gradient(circle, rgba(34,211,238,0.06) 0%, transparent 70%);
-  border-radius:50%;
-}
-.hero-tag {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  background: rgba(59,130,246,0.12);
-  border: 1px solid rgba(59,130,246,0.3);
-  border-radius: 20px;
-  padding: 6px 14px;
-  font-size: 11px;
-  color: var(--blue);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  margin-bottom: 28px;
-}
-.hero-tag .dot-pulse {
-  width: 6px; height: 6px;
-  background: var(--green);
-  border-radius: 50%;
-  animation: pulse 2s infinite;
-}
-@keyframes pulse {
-  0%,100%{opacity:1;transform:scale(1);}
-  50%{opacity:0.5;transform:scale(0.8);}
-}
-.hero-title {
-  font-family: 'Syne', sans-serif;
-  font-size: 58px;
-  font-weight: 800;
-  line-height: 1.05;
-  letter-spacing: -2px;
-  margin-bottom: 16px;
-  color: var(--text);
-}
-.hero-title em {
-  font-style: normal;
-  color: var(--blue);
-}
-.hero-subtitle {
-  font-family: 'Instrument Serif', serif;
-  font-size: 20px;
-  color: var(--muted2);
-  margin-bottom: 40px;
-  font-style: italic;
-  max-width: 560px;
-}
-.hero-meta {
-  display: flex;
-  gap: 32px;
-  flex-wrap: wrap;
-}
-.hero-meta-item { text-align: left; }
-.hero-meta-item .label { font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); }
-.hero-meta-item .value { font-size: 13px; color: var(--text); margin-top: 2px; font-weight: 500; }
-.hero-meta-item .value.green { color: var(--green); }
-.hero-meta-item .value.blue  { color: var(--blue); }
-
-/* ── Content ─────────────────────────────────────── */
-#content { padding: 0 64px 80px; }
-
-/* ── Section ─────────────────────────────────────── */
-.section { padding-top: 64px; }
-
-.section-header {
-  display: flex;
-  align-items: baseline;
-  gap: 16px;
-  margin-bottom: 32px;
-}
-.section-num {
-  font-family: 'DM Mono', monospace;
-  font-size: 11px;
-  color: var(--blue);
-  background: rgba(59,130,246,0.1);
-  border: 1px solid rgba(59,130,246,0.2);
-  padding: 2px 8px;
-  border-radius: 4px;
-}
-.section-title {
-  font-family: 'Syne', sans-serif;
-  font-size: 30px;
-  font-weight: 700;
-  color: var(--text);
-  letter-spacing: -0.5px;
-}
-
-.sub-title {
-  font-family: 'Syne', sans-serif;
-  font-size: 18px;
-  font-weight: 600;
-  color: var(--text);
-  margin: 36px 0 16px;
-  padding-left: 12px;
-  border-left: 3px solid var(--blue);
-}
-.sub-sub-title {
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--muted2);
-  margin: 24px 0 12px;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-}
-
-p.body {
-  font-size: 13px;
-  color: var(--muted2);
-  line-height: 1.8;
-  margin-bottom: 20px;
-  max-width: 740px;
-}
-
-/* ── Callout ─────────────────────────────────────── */
-.callout {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-left: 3px solid var(--blue);
-  border-radius: 8px;
-  padding: 20px 24px;
-  margin: 24px 0;
-  font-size: 13px;
-  color: var(--muted2);
-  line-height: 1.8;
-}
-.callout.green  { border-left-color: var(--green);  background: rgba(16,185,129,0.05); }
-.callout.purple { border-left-color: var(--purple); background: rgba(167,139,250,0.05); }
-.callout.orange { border-left-color: var(--orange); background: rgba(245,158,11,0.05); }
-.callout strong { color: var(--text); font-weight: 600; }
-.callout code   { background: var(--surface2); color: var(--cyan); padding: 1px 6px; border-radius: 3px; font-size: 12px; }
-
-/* ── Table ───────────────────────────────────────── */
-.table-wrap { overflow-x: auto; margin: 20px 0; }
-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 12.5px;
-}
-thead tr {
-  background: var(--surface2);
-  border-bottom: 1px solid var(--border);
-}
-thead th {
-  padding: 12px 16px;
-  text-align: left;
-  font-family: 'Syne', sans-serif;
-  font-size: 11px;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--muted2);
-  white-space: nowrap;
-}
-tbody tr {
-  border-bottom: 1px solid rgba(31,45,69,0.6);
-  transition: background 0.1s;
-}
-tbody tr:hover { background: var(--surface2); }
-td {
-  padding: 12px 16px;
-  color: var(--muted2);
-  vertical-align: top;
-  line-height: 1.6;
-}
-td:first-child {
-  color: var(--text);
-  font-weight: 500;
-  white-space: nowrap;
-}
-td .badge {
-  display: inline-block;
-  font-size: 10px;
-  padding: 2px 8px;
-  border-radius: 10px;
-  font-weight: 600;
-  margin-left: 6px;
-  vertical-align: middle;
-}
-.badge-blue   { background: rgba(59,130,246,0.15); color: var(--blue); }
-.badge-green  { background: rgba(16,185,129,0.15); color: var(--green); }
-.badge-purple { background: rgba(167,139,250,0.15); color: var(--purple); }
-.badge-orange { background: rgba(245,158,11,0.15); color: var(--orange); }
-.badge-red    { background: rgba(248,113,113,0.15); color: var(--red); }
-
-/* ── Code Block ──────────────────────────────────── */
-.code-block {
-  background: #060B14;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 20px 24px;
-  font-family: 'DM Mono', monospace;
-  font-size: 12px;
-  color: var(--cyan);
-  margin: 20px 0;
-  overflow-x: auto;
-  line-height: 1.8;
-  position: relative;
-}
-.code-block .code-label {
-  position: absolute;
-  top: 10px; right: 14px;
-  font-size: 10px;
-  color: var(--muted);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-}
-.code-block .cm { color: var(--muted); }
-.code-block .ck { color: var(--purple); }
-.code-block .cv { color: var(--orange); }
-.code-block .cs { color: var(--green); }
-
-/* ── Feature Cards ───────────────────────────────── */
-.cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-  gap: 16px;
-  margin: 24px 0;
-}
-.card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 20px;
-  transition: border-color 0.2s, transform 0.2s;
-}
-.card:hover { border-color: var(--blue); transform: translateY(-2px); }
-.card-icon { font-size: 22px; margin-bottom: 10px; }
-.card-title { font-family: 'Syne', sans-serif; font-size: 14px; font-weight: 600; color: var(--text); margin-bottom: 6px; }
-.card-desc  { font-size: 11.5px; color: var(--muted); line-height: 1.6; }
-
-/* ── Flow Diagram ────────────────────────────────── */
-.flow {
-  display: flex;
-  align-items: center;
-  gap: 0;
-  margin: 24px 0;
-  flex-wrap: wrap;
-  gap: 4px;
-}
-.flow-step {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 10px 16px;
-  font-size: 11.5px;
-  color: var(--text);
-  white-space: nowrap;
-}
-.flow-step.highlight { background: rgba(59,130,246,0.1); border-color: rgba(59,130,246,0.4); color: var(--blue); }
-.flow-arrow { color: var(--muted); font-size: 14px; padding: 0 4px; }
-
-/* ── Phase Timeline ──────────────────────────────── */
-.phases { margin: 24px 0; }
-.phase {
-  display: flex;
-  gap: 20px;
-  margin-bottom: 20px;
-  align-items: flex-start;
-}
-.phase-marker {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0;
-  flex-shrink: 0;
-}
-.phase-dot {
-  width: 32px; height: 32px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-family: 'Syne', sans-serif;
-  font-size: 12px;
-  font-weight: 700;
-  flex-shrink: 0;
-}
-.phase-line {
-  width: 2px;
-  height: 40px;
-  background: var(--border);
-  margin-top: 0;
-}
-.phase-content { flex: 1; padding-top: 4px; }
-.phase-label {
-  font-family: 'Syne', sans-serif;
-  font-size: 14px;
-  font-weight: 700;
-  color: var(--text);
-  margin-bottom: 4px;
-}
-.phase-desc { font-size: 12px; color: var(--muted2); line-height: 1.6; }
-.phase-items { font-size: 11.5px; color: var(--muted); margin-top: 6px; }
-
-/* ── Agent Section ───────────────────────────────── */
-.agent-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 16px;
-  margin: 24px 0;
-}
-.agent-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 20px;
-  position: relative;
-  overflow: hidden;
-}
-.agent-card::before {
-  content:'';
-  position: absolute;
-  top: 0; left: 0; right: 0;
-  height: 2px;
-}
-.agent-card.blue::before   { background: var(--blue); }
-.agent-card.green::before  { background: var(--green); }
-.agent-card.purple::before { background: var(--purple); }
-.agent-card.orange::before { background: var(--orange); }
-.agent-card.cyan::before   { background: var(--cyan); }
-.agent-card.red::before    { background: var(--red); }
-.agent-name {
-  font-family: 'Syne', sans-serif;
-  font-size: 14px;
-  font-weight: 700;
-  color: var(--text);
-  margin-bottom: 6px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-.agent-role { font-size: 11px; color: var(--muted); margin-bottom: 10px; }
-.agent-triggers { font-size: 11.5px; color: var(--muted2); line-height: 1.7; }
-.agent-triggers li { margin-left: 14px; margin-bottom: 2px; }
-
-/* ── DB Schema ───────────────────────────────────── */
-.schema-table {
-  font-family: 'DM Mono', monospace;
-}
-.schema-table td:first-child { color: var(--cyan); }
-.schema-table td:nth-child(2) { color: var(--purple); font-size: 11.5px; }
-.schema-table td:nth-child(3) { color: var(--muted); font-size: 11.5px; }
-
-/* ── Stack Badges ────────────────────────────────── */
-.stack-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-  gap: 12px;
-  margin: 20px 0;
-}
-.stack-item {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 14px 16px;
-  display: flex;
-  gap: 12px;
-  align-items: center;
-}
-.stack-icon { font-size: 20px; flex-shrink: 0; }
-.stack-name { font-size: 12px; font-weight: 600; color: var(--text); }
-.stack-use  { font-size: 10.5px; color: var(--muted); margin-top: 1px; }
-
-/* ── Divider ─────────────────────────────────────── */
-.sec-divider {
-  border: none;
-  border-top: 1px solid var(--border);
-  margin: 48px 0 0;
-}
-
-/* ── Scrollbar ───────────────────────────────────── */
-::-webkit-scrollbar { width: 6px; }
-::-webkit-scrollbar-track { background: var(--bg); }
-::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
-
-/* ── Active Section Highlight ────────────────────── */
-.section { scroll-margin-top: 24px; }
-
-@media print {
-  #sidebar { display: none; }
-  #main { margin-left: 0; max-width: 100%; }
-  #hero { padding: 40px; }
-  #content { padding: 0 40px 40px; }
-}
-</style>
-</head>
-<body>
-
-<!-- ── SIDEBAR ──────────────────────────────────────────────────────────── -->
-<aside id="sidebar">
-  <div class="sidebar-logo">
-    <div class="logo-mark"><div class="logo-dot"></div>CirclePay</div>
-    <div class="logo-version">Product Docs · v1.0 · May 2026</div>
-  </div>
-
-  <nav class="sidebar-nav">
-    <div class="nav-section-label">Overview</div>
-    <a class="nav-item active" href="#overview"><span class="nav-icon">◎</span> Executive Summary <span class="nav-num">01</span></a>
-    <a class="nav-item" href="#users"><span class="nav-icon">◈</span> User Types <span class="nav-num">02</span></a>
-    <a class="nav-item" href="#stack"><span class="nav-icon">◇</span> Tech Stack <span class="nav-num">03</span></a>
-
-    <div class="nav-section-label">Core Features</div>
-    <a class="nav-item" href="#auth"><span class="nav-icon">◉</span> Auth & Onboarding <span class="nav-num">04</span></a>
-    <a class="nav-item" href="#wallet"><span class="nav-icon">▣</span> Unified Wallet <span class="nav-num">05</span></a>
-    <a class="nav-item" href="#convert"><span class="nav-icon">⟳</span> Auto Convert <span class="nav-num">06</span></a>
-    <a class="nav-item" href="#bridge"><span class="nav-icon">⌁</span> Bridge (CCTP) <span class="nav-num">07</span></a>
-    <a class="nav-item" href="#ramp"><span class="nav-icon">↕</span> On/Off Ramp <span class="nav-num">08</span></a>
-    <a class="nav-item" href="#invoice"><span class="nav-icon">▤</span> Invoice System <span class="nav-num">09</span></a>
-    <a class="nav-item" href="#split"><span class="nav-icon">◑</span> Split Payment <span class="nav-num">10</span></a>
-
-    <div class="nav-section-label">Commerce & AI</div>
-    <a class="nav-item" href="#ecommerce"><span class="nav-icon">▦</span> E-Commerce Suite <span class="nav-num">11</span></a>
-    <a class="nav-item" href="#payroll"><span class="nav-icon">▧</span> Payroll & Bulk Pay <span class="nav-num">12</span></a>
-    <a class="nav-item" href="#agents"><span class="nav-icon">◈</span> AI Agent System <span class="nav-num">13</span></a>
-
-    <div class="nav-section-label">Data & Infra</div>
-    <a class="nav-item" href="#database"><span class="nav-icon">▪</span> Supabase Schema <span class="nav-num">14</span></a>
-    <a class="nav-item" href="#api"><span class="nav-icon">⌗</span> API & Webhooks <span class="nav-num">15</span></a>
-    <a class="nav-item" href="#roadmap"><span class="nav-icon">▷</span> Roadmap <span class="nav-num">16</span></a>
-  </nav>
-
-  <div class="sidebar-footer">
-    Built on <span>Circle APIs</span> + <span>Supabase</span><br>AI by <span>Anthropic Claude</span>
-  </div>
-</aside>
-
-<!-- ── MAIN ──────────────────────────────────────────────────────────────── -->
-<main id="main">
-
-<!-- HERO -->
-<section id="hero">
-  <div class="hero-tag"><div class="dot-pulse"></div>Internal Product Document · Confidential</div>
-  <h1 class="hero-title">Circle<em>Pay</em></h1>
-  <p class="hero-subtitle">"One Wallet. Any Chain. Any Business."</p>
-  <div class="hero-meta">
-    <div class="hero-meta-item">
-      <div class="label">Version</div>
-      <div class="value blue">v1.0 Draft</div>
-    </div>
-    <div class="hero-meta-item">
-      <div class="label">Status</div>
-      <div class="value green">● Active Planning</div>
-    </div>
-    <div class="hero-meta-item">
-      <div class="label">Core Infrastructure</div>
-      <div class="value">Circle APIs + Supabase + AI Agents</div>
-    </div>
-    <div class="hero-meta-item">
-      <div class="label">Target Market</div>
-      <div class="value">E-Commerce · SaaS · Remote Teams</div>
-    </div>
-    <div class="hero-meta-item">
-      <div class="label">Primary Currency</div>
-      <div class="value">USDC (all chains)</div>
-    </div>
-  </div>
-</section>
-
-<div id="content">
-
-<!-- ── 01 EXECUTIVE SUMMARY ─────────────────────────────────────────────── -->
-<section id="overview" class="section">
-  <div class="section-header">
-    <span class="section-num">01</span>
-    <h2 class="section-title">Executive Summary</h2>
-  </div>
-
-  <p class="body">CirclePay is a USDC-native, multichain-abstracted payment infrastructure platform. It is built on Circle's developer APIs for wallet and payment operations, <strong style="color:var(--text)">Supabase</strong> as the primary backend database and auth layer, and an integrated <strong style="color:var(--text)">AI Agent system</strong> for intelligent automation. Merchants accept crypto with zero volatility risk. Consumers get a unified wallet that works across every blockchain — invisibly.</p>
-
-  <div class="callout">
-    <strong>Core Value Proposition:</strong> CirclePay is Stripe for the crypto economy — USDC-native, multichain-ready, zero volatility for merchants, and AI-powered for autonomous operations. Everything inside the app is denominated in USDC. Any token deposited auto-converts. Any chain is abstracted away.
-  </div>
-
-  <h3 class="sub-title">Problem Statement</h3>
-  <div class="table-wrap">
-    <table>
-      <thead><tr><th>Pain Point</th><th>Description</th></tr></thead>
-      <tbody>
-        <tr><td>Volatility Risk</td><td>Merchants accepting crypto face constant price swings making revenue unpredictable and unsettling.</td></tr>
-        <tr><td>Chain Fragmentation</td><td>Payments arrive on ETH, Polygon, Solana — different chains creating reconciliation and UX nightmares.</td></tr>
-        <tr><td>Integration Complexity</td><td>Adding crypto checkout to Shopify or WooCommerce requires deep blockchain expertise most merchants lack.</td></tr>
-        <tr><td>No Unified Wallet UX</td><td>Users manage separate wallets per chain, juggling seed phrases, gas tokens, and different interfaces.</td></tr>
-        <tr><td>Manual Operations</td><td>Invoice follow-ups, payment retries, FX conversion, and reporting are all done manually today.</td></tr>
-        <tr><td>Zero Smart Insights</td><td>Merchants have no AI-driven analytics for fraud detection, cash flow forecasting, or payment optimization.</td></tr>
-      </tbody>
-    </table>
-  </div>
-
-  <h3 class="sub-title">How CirclePay Solves These</h3>
-  <div class="cards">
-    <div class="card"><div class="card-icon">⟳</div><div class="card-title">Auto USDC Convert</div><div class="card-desc">Any deposited token instantly swaps to USDC. Merchants always receive stable value.</div></div>
-    <div class="card"><div class="card-icon">⌁</div><div class="card-title">Chain Abstraction</div><div class="card-desc">Circle CCTP bridges USDC natively. Users never think about which chain they're on.</div></div>
-    <div class="card"><div class="card-icon">▦</div><div class="card-title">One-Click Plugins</div><div class="card-desc">Shopify App Store + WooCommerce plugin. Merchants set up in under 5 minutes.</div></div>
-    <div class="card"><div class="card-icon">◉</div><div class="card-title">Dev Controlled Wallets</div><div class="card-desc">Circle manages keys. Users never see a seed phrase. UX feels like a bank app.</div></div>
-    <div class="card"><div class="card-icon">◈</div><div class="card-title">AI Agent Layer</div><div class="card-desc">Autonomous agents handle invoicing, fraud, reminders, and cash flow forecasting.</div></div>
-    <div class="card"><div class="card-icon">▤</div><div class="card-title">Full Supabase Backend</div><div class="card-desc">PostgreSQL + Auth + Realtime + Storage + pgvector — all in one managed platform.</div></div>
-  </div>
-</section>
-
-<hr class="sec-divider"/>
-
-<!-- ── 02 USER TYPES ─────────────────────────────────────────────────────── -->
-<section id="users" class="section">
-  <div class="section-header">
-    <span class="section-num">02</span>
-    <h2 class="section-title">User Types & Roles</h2>
-  </div>
-  <div class="table-wrap">
-    <table>
-      <thead><tr><th>User Type</th><th>Who They Are</th><th>Primary Goals</th><th>Key Features</th></tr></thead>
-      <tbody>
-        <tr><td>Consumer</td><td>Individual end users</td><td>Pay merchants, send/receive USDC, manage wallet</td><td>Wallet, Bridge, Split, On-Ramp</td></tr>
-        <tr><td>Merchant</td><td>E-commerce stores, freelancers</td><td>Accept payments, issue invoices, track revenue</td><td>Dashboard, Invoice, Plugins, Off-Ramp</td></tr>
-        <tr><td>Developer</td><td>Shopify/WooCommerce builders</td><td>Integrate payments into apps or stores</td><td>REST API, SDKs, Webhooks, Sandbox</td></tr>
-        <tr><td>Enterprise</td><td>Large businesses, DAO treasuries</td><td>Bulk payments, payroll, multi-sig approvals</td><td>Payroll Module, Multi-sig, White-label</td></tr>
-        <tr><td>AI Agent <span class="badge badge-purple">System</span></td><td>Autonomous system actor</td><td>Automate tasks, detect anomalies, trigger actions</td><td>Agent Orchestrator, Supabase, Circle API</td></tr>
-      </tbody>
-    </table>
-  </div>
-</section>
-
-<hr class="sec-divider"/>
-
-<!-- ── 03 TECH STACK ─────────────────────────────────────────────────────── -->
-<section id="stack" class="section">
-  <div class="section-header">
-    <span class="section-num">03</span>
-    <h2 class="section-title">Technology Stack</h2>
-  </div>
-
-  <div class="stack-grid">
-    <div class="stack-item"><div class="stack-icon">▲</div><div><div class="stack-name">Next.js 14</div><div class="stack-use">Web Frontend (TypeScript)</div></div></div>
-    <div class="stack-item"><div class="stack-icon">⬡</div><div><div class="stack-name">React Native</div><div class="stack-use">iOS & Android (Expo)</div></div></div>
-    <div class="stack-item"><div class="stack-icon">⚡</div><div><div class="stack-name">Fastify + Node.js</div><div class="stack-use">Backend REST API</div></div></div>
-    <div class="stack-item"><div class="stack-icon">🟩</div><div><div class="stack-name">Supabase</div><div class="stack-use">DB · Auth · Realtime · Storage</div></div></div>
-    <div class="stack-item"><div class="stack-icon">◎</div><div><div class="stack-name">Circle APIs</div><div class="stack-use">Wallets · USDC · CCTP · Ramp</div></div></div>
-    <div class="stack-item"><div class="stack-icon">⟳</div><div><div class="stack-name">1inch / 0x API</div><div class="stack-use">Token → USDC swap aggregator</div></div></div>
-    <div class="stack-item"><div class="stack-icon">◈</div><div><div class="stack-name">Claude API</div><div class="stack-use">AI Agent intelligence layer</div></div></div>
-    <div class="stack-item"><div class="stack-icon">⌗</div><div><div class="stack-name">pgvector</div><div class="stack-use">Supabase — AI agent memory</div></div></div>
-    <div class="stack-item"><div class="stack-icon">✉</div><div><div class="stack-name">Resend API</div><div class="stack-use">Transactional email</div></div></div>
-    <div class="stack-item"><div class="stack-icon">🔔</div><div><div class="stack-name">Firebase FCM</div><div class="stack-use">Mobile push notifications</div></div></div>
-    <div class="stack-item"><div class="stack-icon">🛍</div><div><div class="stack-name">Shopify App</div><div class="stack-use">E-commerce plugin</div></div></div>
-    <div class="stack-item"><div class="stack-icon">🔷</div><div><div class="stack-name">WordPress Plugin</div><div class="stack-use">WooCommerce integration</div></div></div>
-  </div>
-
-  <div class="callout green">
-    <strong>Why Supabase?</strong> Supabase gives us PostgreSQL (structured tx data), Auth (Google OAuth out of the box), Realtime (live balance updates via WebSocket), Storage (invoice PDFs, KYC docs), Edge Functions (webhook triggers, auto-convert jobs), and <code>pgvector</code> (AI agent long-term memory) — all in one managed platform with Row Level Security baked in.
-  </div>
-</section>
-
-<hr class="sec-divider"/>
-
-<!-- ── 04 AUTH ───────────────────────────────────────────────────────────── -->
-<section id="auth" class="section">
-  <div class="section-header">
-    <span class="section-num">04</span>
-    <h2 class="section-title">Authentication & Onboarding</h2>
-  </div>
-  <p class="body">Users sign in exclusively with Google OAuth via Supabase Auth. On first login, CirclePay automatically provisions a Circle Developer Controlled Wallet and creates the user record in Supabase. KYC is only triggered for on/off ramp access.</p>
-
-  <div class="flow">
-    <div class="flow-step">Google Sign-In</div><div class="flow-arrow">→</div>
-    <div class="flow-step highlight">Supabase Auth</div><div class="flow-arrow">→</div>
-    <div class="flow-step">User Record Created</div><div class="flow-arrow">→</div>
-    <div class="flow-step highlight">Circle Wallet Provisioned</div><div class="flow-arrow">→</div>
-    <div class="flow-step">Role Selection</div><div class="flow-arrow">→</div>
-    <div class="flow-step highlight">Dashboard</div>
-  </div>
-
-  <div class="table-wrap">
-    <table>
-      <thead><tr><th>Step</th><th>Action</th><th>Storage</th></tr></thead>
-      <tbody>
-        <tr><td>1 — Google Sign-In</td><td>Supabase Auth handles full OAuth flow</td><td><code style="color:var(--cyan)">users.google_id</code></td></tr>
-        <tr><td>2 — Wallet Create</td><td>Circle API provisions developer-controlled wallet per chain</td><td><code style="color:var(--cyan)">wallets.circle_wallet_id</code></td></tr>
-        <tr><td>3 — Role Setup</td><td>User selects Consumer or Merchant; merchant store profile created</td><td><code style="color:var(--cyan)">users.role, merchants.*</code></td></tr>
-        <tr><td>4 — KYC (Optional)</td><td>Required for on/off ramp; ID document uploaded</td><td>Supabase Storage + <code style="color:var(--cyan)">users.kyc_status</code></td></tr>
-        <tr><td>5 — Onboarding Done</td><td>Redirect to appropriate dashboard based on role</td><td>Session stored via Supabase Auth</td></tr>
-      </tbody>
-    </table>
-  </div>
-</section>
-
-<hr class="sec-divider"/>
-
-<!-- ── 05 WALLET ─────────────────────────────────────────────────────────── -->
-<section id="wallet" class="section">
-  <div class="section-header">
-    <span class="section-num">05</span>
-    <h2 class="section-title">Unified Smart Wallet</h2>
-  </div>
-  <p class="body">Each user has one logical wallet showing a unified USDC balance across all chains. Circle Programmable Wallets manages separate accounts per chain under the hood. Supabase Realtime pushes balance changes to the frontend instantly — no polling.</p>
-
-  <div class="table-wrap">
-    <table>
-      <thead><tr><th>Feature</th><th>Description</th></tr></thead>
-      <tbody>
-        <tr><td>Unified Balance View</td><td>Aggregated USDC total from ETH, Polygon, Base, Arbitrum, Solana, Avalanche</td></tr>
-        <tr><td>Per-Chain Breakdown</td><td>Expandable panel showing balance breakdown by chain</td></tr>
-        <tr><td>Dev Controlled Keys</td><td>Circle manages private keys — users never see a seed phrase</td></tr>
-        <tr><td>Realtime Sync</td><td>Supabase Realtime subscription fires on every confirmed transaction</td></tr>
-        <tr><td>Transaction History</td><td>Full ledger from <code style="color:var(--cyan)">transactions</code> table — filter by chain, type, date range</td></tr>
-        <tr><td>QR Receive</td><td>Generate QR for any chain address for in-person or remote payments</td></tr>
-        <tr><td>Address Book</td><td>Save frequent recipient wallets stored in Supabase per user</td></tr>
-        <tr><td>Multi-sig Support</td><td>Enterprise accounts can require 2-of-3 approvals before any outgoing transfer</td></tr>
-      </tbody>
-    </table>
-  </div>
-</section>
-
-<hr class="sec-divider"/>
-
-<!-- ── 06 AUTO CONVERT ───────────────────────────────────────────────────── -->
-<section id="convert" class="section">
-  <div class="section-header">
-    <span class="section-num">06</span>
-    <h2 class="section-title">Auto-Convert Any Token → USDC on Deposit</h2>
-  </div>
-  <p class="body">Flagship feature. When any non-USDC token is deposited, CirclePay automatically swaps it to USDC via 1inch or 0x aggregator before crediting the wallet. The merchant and user always see a pure USDC balance. Everything inside the app is USDC.</p>
-
-  <div class="flow">
-    <div class="flow-step">Deposit Detected</div><div class="flow-arrow">→</div>
-    <div class="flow-step highlight">Supabase Edge Fn</div><div class="flow-arrow">→</div>
-    <div class="flow-step">1inch Quote</div><div class="flow-arrow">→</div>
-    <div class="flow-step highlight">Swap Executed</div><div class="flow-arrow">→</div>
-    <div class="flow-step">USDC Credited</div><div class="flow-arrow">→</div>
-    <div class="flow-step highlight">Supabase Logged</div><div class="flow-arrow">→</div>
-    <div class="flow-step">Realtime UI Push</div>
-  </div>
-
-  <div class="table-wrap">
-    <table>
-      <thead><tr><th>Mode</th><th>Behavior</th></tr></thead>
-      <tbody>
-        <tr><td>Always Convert <span class="badge badge-green">Default</span></td><td>Every non-USDC deposit is instantly swapped. Zero user action needed.</td></tr>
-        <tr><td>Manual Confirm</td><td>User receives notification and approves swap before execution</td></tr>
-        <tr><td>Threshold Mode</td><td>Convert only if token value exceeds a user-defined USD amount</td></tr>
-        <tr><td>Slippage Protection</td><td>Max 0.5% slippage enforced. If exceeded, swap is queued and retried after 60 seconds</td></tr>
-        <tr><td>Supported Tokens</td><td>ETH, MATIC, SOL, BNB, USDT, DAI, WBTC, AVAX, ARB + any ERC-20 with 1inch liquidity</td></tr>
-      </tbody>
-    </table>
-  </div>
-</section>
-
-<hr class="sec-divider"/>
-
-<!-- ── 07 BRIDGE ─────────────────────────────────────────────────────────── -->
-<section id="bridge" class="section">
-  <div class="section-header">
-    <span class="section-num">07</span>
-    <h2 class="section-title">Cross-Chain Bridge (Circle CCTP)</h2>
-  </div>
-  <p class="body">Built on Circle's Cross-Chain Transfer Protocol (CCTP). Native USDC burns on the source chain and mints on destination — no wrapped tokens, no bridge exploit risk. The AI Agent auto-selects the optimal route.</p>
-
-  <div class="table-wrap">
-    <table>
-      <thead><tr><th>Feature</th><th>Detail</th></tr></thead>
-      <tbody>
-        <tr><td>CCTP Native</td><td>Circle burns USDC on source and mints on destination — no wrapped assets or third-party bridges</td></tr>
-        <tr><td>Supported Routes</td><td>ETH ↔ Polygon ↔ Base ↔ Arbitrum ↔ Avalanche ↔ Solana (all pairs bidirectional)</td></tr>
-        <tr><td>AI Route Selection</td><td>AI Agent picks cheapest + fastest route based on real-time gas and liquidity data</td></tr>
-        <tr><td>Gas Abstraction</td><td>CirclePay sponsors gas; fee deducted from USDC amount (shown to user before confirm)</td></tr>
-        <tr><td>Status Tracking</td><td>Live bridge progress shown in UI via Supabase Realtime updates</td></tr>
-        <tr><td>Time Estimates</td><td>Estimated arrival shown before confirmation (typically 10–30 seconds on CCTP v2)</td></tr>
-      </tbody>
-    </table>
-  </div>
-</section>
-
-<hr class="sec-divider"/>
-
-<!-- ── 08 RAMP ───────────────────────────────────────────────────────────── -->
-<section id="ramp" class="section">
-  <div class="section-header">
-    <span class="section-num">08</span>
-    <h2 class="section-title">On / Off Ramp</h2>
-  </div>
-  <p class="body">Circle's Payments API powers fiat ↔ USDC conversion. KYC is verified once and stored in Supabase Storage. Limits scale with KYC level.</p>
-
-  <div class="table-wrap">
-    <table>
-      <thead><tr><th>Direction</th><th>Supported Methods</th><th>Regions</th></tr></thead>
-      <tbody>
-        <tr><td>On-Ramp (Fiat → USDC)</td><td>Credit card, debit card, bank wire (ACH / SEPA)</td><td>US, EU, UK</td></tr>
-        <tr><td>Off-Ramp (USDC → Fiat)</td><td>Bank transfer to verified account; local currency settlement</td><td>US, EU, UK</td></tr>
-        <tr><td>Limits — KYC Level 1</td><td>Up to $1,000 / day</td><td>All regions</td></tr>
-        <tr><td>Limits — KYC Level 2</td><td>Up to $50,000 / day</td><td>All regions</td></tr>
-        <tr><td>Fees</td><td>1.5% on-ramp · 0.8% off-ramp (shown before confirmation)</td><td>—</td></tr>
-      </tbody>
-    </table>
-  </div>
-</section>
-
-<hr class="sec-divider"/>
-
-<!-- ── 09 INVOICE ────────────────────────────────────────────────────────── -->
-<section id="invoice" class="section">
-  <div class="section-header">
-    <span class="section-num">09</span>
-    <h2 class="section-title">Invoice System</h2>
-  </div>
-  <p class="body">Full-featured invoicing for merchants. Invoices stored in Supabase, PDFs generated server-side and saved to Supabase Storage. Customers pay with any token via a payment link — merchant always receives USDC. AI Agent handles automatic follow-ups.</p>
-
-  <div class="table-wrap">
-    <table>
-      <thead><tr><th>Feature</th><th>Description</th></tr></thead>
-      <tbody>
-        <tr><td>Invoice Creation</td><td>Line items, due date, notes, tax fields — stored in <code style="color:var(--cyan)">invoices</code> + <code style="color:var(--cyan)">invoice_items</code> tables</td></tr>
-        <tr><td>Payment Link</td><td>Unique URL — customer pays with any token, merchant receives USDC</td></tr>
-        <tr><td>PDF Generation</td><td>Auto-generated, merchant-branded PDF stored in Supabase Storage</td></tr>
-        <tr><td>Email Delivery</td><td>Sent via Resend API with merchant logo and branding</td></tr>
-        <tr><td>Status Lifecycle</td><td>Draft → Sent → Viewed → Paid / Overdue / Cancelled</td></tr>
-        <tr><td>Recurring Invoices</td><td>Subscription billing — auto-creates on schedule (weekly / monthly / yearly)</td></tr>
-        <tr><td>Partial Payments</td><td>Invoice stays open until fully settled; partial amounts tracked per transaction</td></tr>
-        <tr><td>Multi-currency Display</td><td>Display in USD, EUR, GBP, BDT etc. — always settle in USDC</td></tr>
-        <tr><td>AI Auto Follow-Up <span class="badge badge-purple">AI</span></td><td>Agent sends reminder emails at 3 days before, 1 day before, and on overdue date</td></tr>
-      </tbody>
-    </table>
-  </div>
-</section>
-
-<hr class="sec-divider"/>
-
-<!-- ── 10 SPLIT ──────────────────────────────────────────────────────────── -->
-<section id="split" class="section">
-  <div class="section-header">
-    <span class="section-num">10</span>
-    <h2 class="section-title">Split Payment</h2>
-  </div>
-  <p class="body">Group bill splitting. A split session is created in Supabase, a shareable link generated, and each participant pays their share independently with any token (auto-converted to USDC). Organizer sees a live Supabase Realtime dashboard.</p>
-
-  <div class="table-wrap">
-    <table>
-      <thead><tr><th>Feature</th><th>Description</th></tr></thead>
-      <tbody>
-        <tr><td>Create Split</td><td>Set total, participant count, and custom note. Stored in <code style="color:var(--cyan)">splits</code> table.</td></tr>
-        <tr><td>Share Link / QR</td><td>Each participant pays their share in any token — auto-converts to USDC</td></tr>
-        <tr><td>Equal or Custom</td><td>Equal division or manually assign amounts per participant</td></tr>
-        <tr><td>Live Tracking</td><td>Supabase Realtime updates who has paid in real-time</td></tr>
-        <tr><td>Expiry</td><td>Sessions expire after 7 days (configurable) if not fully funded</td></tr>
-        <tr><td>Auto Payout</td><td>Once fully funded, USDC auto-transferred to organizer's wallet</td></tr>
-      </tbody>
-    </table>
-  </div>
-</section>
-
-<hr class="sec-divider"/>
-
-<!-- ── 11 E-COMMERCE ─────────────────────────────────────────────────────── -->
-<section id="ecommerce" class="section">
-  <div class="section-header">
-    <span class="section-num">11</span>
-    <h2 class="section-title">E-Commerce Payment Suite</h2>
-  </div>
-
-  <h3 class="sub-title">Shopify Plugin</h3>
-  <p class="body">Published on the Shopify App Store. Merchant installs the app, connects via OAuth, and crypto checkout appears automatically alongside Stripe/PayPal at checkout.</p>
-  <div class="table-wrap">
-    <table>
-      <thead><tr><th>Feature</th><th>Detail</th></tr></thead>
-      <tbody>
-        <tr><td>Install</td><td>One-click from Shopify App Store; OAuth connects to CirclePay merchant account</td></tr>
-        <tr><td>Checkout Widget</td><td>USDC / crypto payment option at Shopify checkout, customer-facing</td></tr>
-        <tr><td>Auto-Convert</td><td>Customer pays in any token; merchant receives USDC</td></tr>
-        <tr><td>Order Sync</td><td>Payment confirmed → Shopify order marked paid via Shopify Admin API</td></tr>
-        <tr><td>Refunds</td><td>Merchant initiates from CirclePay dashboard; USDC returned to customer wallet</td></tr>
-      </tbody>
-    </table>
-  </div>
-
-  <h3 class="sub-title">WooCommerce Plugin</h3>
-  <p class="body">WordPress plugin (.zip) installable from the WooCommerce plugins panel. Identical features to the Shopify plugin, powered by the PHP SDK and WooCommerce webhook integration.</p>
-
-  <h3 class="sub-title">API & SDKs</h3>
-  <div class="table-wrap">
-    <table>
-      <thead><tr><th>SDK / API</th><th>Details</th></tr></thead>
-      <tbody>
-        <tr><td>REST API</td><td>API key auth; rate-limited; documented at <code style="color:var(--cyan)">docs.circlepay.io</code></td></tr>
-        <tr><td>JavaScript SDK</td><td>npm package; Node.js + browser; full TypeScript types</td></tr>
-        <tr><td>Python SDK</td><td>PyPI package; async with httpx; ideal for backend integrations</td></tr>
-        <tr><td>PHP SDK</td><td>Composer package; Laravel + vanilla PHP support</td></tr>
-        <tr><td>Webhooks</td><td>HMAC-signed POST events: <code style="color:var(--cyan)">payment.completed</code>, <code style="color:var(--cyan)">invoice.paid</code>, <code style="color:var(--cyan)">refund.issued</code></td></tr>
-        <tr><td>Sandbox</td><td>Full sandbox powered by Circle testnet + Supabase test project</td></tr>
-      </tbody>
-    </table>
-  </div>
-</section>
-
-<hr class="sec-divider"/>
-
-<!-- ── 12 PAYROLL ────────────────────────────────────────────────────────── -->
-<section id="payroll" class="section">
-  <div class="section-header">
-    <span class="section-num">12</span>
-    <h2 class="section-title">Payroll & Bulk Payment Module</h2>
-  </div>
-  <p class="body">For businesses paying remote teams, DAO contributors, contractors, or affiliates. Employer uploads a CSV or builds a recipient list in the dashboard. One click executes all transfers atomically via Circle's batch transfer API.</p>
-
-  <div class="table-wrap">
-    <table>
-      <thead><tr><th>Feature</th><th>Description</th></tr></thead>
-      <tbody>
-        <tr><td>CSV Upload</td><td>Columns: recipient wallet/email, amount USDC, note. Bulk resolve emails → wallets via Supabase lookup.</td></tr>
-        <tr><td>One-Click Execute</td><td>All transfers sent via Circle batch API; each logged individually in <code style="color:var(--cyan)">payroll_items</code></td></tr>
-        <tr><td>Multi-sig Approval</td><td>Enterprise: batch requires 2-of-3 approvals before execution</td></tr>
-        <tr><td>Status Dashboard</td><td>Per-recipient status: Pending / Sent / Failed — with retry on failed</td></tr>
-        <tr><td>Tax Export</td><td>Generate CSV / PDF summary per batch for accounting; stored in Supabase Storage</td></tr>
-        <tr><td>Scheduled Payroll</td><td>Set recurring payroll (weekly/bi-weekly/monthly); auto-triggers via Supabase scheduled Edge Function</td></tr>
-        <tr><td>AI Anomaly Check <span class="badge badge-purple">AI</span></td><td>Agent flags unusual amounts or new recipient wallets before execution for merchant review</td></tr>
-      </tbody>
-    </table>
-  </div>
-</section>
-
-<hr class="sec-divider"/>
-
-<!-- ── 13 AI AGENTS ──────────────────────────────────────────────────────── -->
-<section id="agents" class="section">
-  <div class="section-header">
-    <span class="section-num">13</span>
-    <h2 class="section-title">AI Agent System</h2>
-  </div>
-
-  <p class="body">CirclePay's AI Agent layer is a multi-agent system built on Claude (Anthropic) with LangChain for orchestration. Agents operate autonomously on Supabase data, trigger Circle API actions, and communicate with users via email/push. Each agent has a defined role, tool set, and memory stored in <code style="color:var(--cyan)">agent_memory</code> via pgvector embeddings.</p>
-
-  <div class="callout purple">
-    <strong>Architecture:</strong> A central <strong>Orchestrator Agent</strong> receives system events from Supabase Edge Functions and routes tasks to specialized sub-agents. Each sub-agent has access to: Supabase read/write tools, Circle API tools, Resend email tool, and push notification tool. All actions are logged to the <code>agent_logs</code> table for full auditability.
-  </div>
-
-  <h3 class="sub-title">Agent Roster</h3>
-  <div class="agent-grid">
-
-    <div class="agent-card blue">
-      <div class="agent-name">🧠 Orchestrator Agent</div>
-      <div class="agent-role">Central event router and task coordinator</div>
-      <div class="agent-triggers">
-        <ul>
-          <li>Receives all Supabase webhook events</li>
-          <li>Routes tasks to the correct sub-agent</li>
-          <li>Handles priority queuing and retries</li>
-          <li>Logs all decisions to <code style="color:var(--cyan)">agent_logs</code></li>
-        </ul>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AbabilPay — Product Documentation</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #0a0e1a;
+        --surface: #111827;
+        --surface2: #1a2235;
+        --border: #1f2d45;
+        --blue: #3b82f6;
+        --blue-dim: #1d4ed8;
+        --cyan: #22d3ee;
+        --green: #10b981;
+        --purple: #a78bfa;
+        --orange: #f59e0b;
+        --red: #f87171;
+        --text: #f1f5f9;
+        --muted: #64748b;
+        --muted2: #94a3b8;
+        --accent: #3b82f6;
+        --glow: rgba(59, 130, 246, 0.15);
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        background: var(--bg);
+        color: var(--text);
+        font-family: "DM Mono", monospace;
+        font-size: 14px;
+        line-height: 1.7;
+        display: flex;
+        min-height: 100vh;
+      }
+
+      /* ── Sidebar ─────────────────────────────────────── */
+      #sidebar {
+        width: 260px;
+        min-height: 100vh;
+        background: var(--surface);
+        border-right: 1px solid var(--border);
+        display: flex;
+        flex-direction: column;
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        z-index: 100;
+        overflow-y: auto;
+      }
+
+      .sidebar-logo {
+        padding: 28px 24px 20px;
+        border-bottom: 1px solid var(--border);
+      }
+      .logo-mark {
+        font-family: "Syne", sans-serif;
+        font-size: 22px;
+        font-weight: 800;
+        color: var(--text);
+        letter-spacing: -0.5px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .logo-dot {
+        width: 28px;
+        height: 28px;
+        background: var(--blue);
+        border-radius: 50%;
+        box-shadow: 0 0 16px var(--blue);
+        flex-shrink: 0;
+      }
+      .logo-version {
+        font-size: 10px;
+        color: var(--muted);
+        margin-top: 4px;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+      }
+
+      .sidebar-nav {
+        padding: 16px 0;
+        flex: 1;
+      }
+
+      .nav-section-label {
+        font-size: 9px;
+        text-transform: uppercase;
+        letter-spacing: 0.15em;
+        color: var(--muted);
+        padding: 12px 24px 6px;
+      }
+
+      .nav-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 9px 24px;
+        color: var(--muted2);
+        text-decoration: none;
+        font-size: 12px;
+        font-family: "DM Mono", monospace;
+        transition: all 0.15s;
+        cursor: pointer;
+        border-left: 2px solid transparent;
+      }
+      .nav-item:hover {
+        color: var(--text);
+        background: var(--surface2);
+        border-left-color: var(--border);
+      }
+      .nav-item.active {
+        color: var(--blue);
+        background: rgba(59, 130, 246, 0.08);
+        border-left-color: var(--blue);
+      }
+      .nav-item .nav-icon {
+        font-size: 14px;
+        width: 18px;
+        text-align: center;
+      }
+      .nav-item .nav-num {
+        font-size: 10px;
+        color: var(--muted);
+        margin-left: auto;
+      }
+
+      .sidebar-footer {
+        padding: 16px 24px;
+        border-top: 1px solid var(--border);
+        font-size: 11px;
+        color: var(--muted);
+      }
+      .sidebar-footer span {
+        color: var(--blue);
+      }
+
+      /* ── Main ────────────────────────────────────────── */
+      #main {
+        margin-left: 260px;
+        flex: 1;
+        max-width: calc(100% - 260px);
+      }
+
+      /* ── Hero ────────────────────────────────────────── */
+      #hero {
+        background: linear-gradient(
+          135deg,
+          #0a0e1a 0%,
+          #0d1829 50%,
+          #0a0e1a 100%
+        );
+        border-bottom: 1px solid var(--border);
+        padding: 80px 64px 64px;
+        position: relative;
+        overflow: hidden;
+      }
+      #hero::before {
+        content: "";
+        position: absolute;
+        top: -120px;
+        right: -120px;
+        width: 500px;
+        height: 500px;
+        background: radial-gradient(
+          circle,
+          rgba(59, 130, 246, 0.12) 0%,
+          transparent 70%
+        );
+        border-radius: 50%;
+      }
+      #hero::after {
+        content: "";
+        position: absolute;
+        bottom: -80px;
+        left: 20%;
+        width: 300px;
+        height: 300px;
+        background: radial-gradient(
+          circle,
+          rgba(34, 211, 238, 0.06) 0%,
+          transparent 70%
+        );
+        border-radius: 50%;
+      }
+      .hero-tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: rgba(59, 130, 246, 0.12);
+        border: 1px solid rgba(59, 130, 246, 0.3);
+        border-radius: 20px;
+        padding: 6px 14px;
+        font-size: 11px;
+        color: var(--blue);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        margin-bottom: 28px;
+      }
+      .hero-tag .dot-pulse {
+        width: 6px;
+        height: 6px;
+        background: var(--green);
+        border-radius: 50%;
+        animation: pulse 2s infinite;
+      }
+      @keyframes pulse {
+        0%,
+        100% {
+          opacity: 1;
+          transform: scale(1);
+        }
+        50% {
+          opacity: 0.5;
+          transform: scale(0.8);
+        }
+      }
+      .hero-title {
+        font-family: "Syne", sans-serif;
+        font-size: 58px;
+        font-weight: 800;
+        line-height: 1.05;
+        letter-spacing: -2px;
+        margin-bottom: 16px;
+        color: var(--text);
+      }
+      .hero-title em {
+        font-style: normal;
+        color: var(--blue);
+      }
+      .hero-subtitle {
+        font-family: "Instrument Serif", serif;
+        font-size: 20px;
+        color: var(--muted2);
+        margin-bottom: 40px;
+        font-style: italic;
+        max-width: 560px;
+      }
+      .hero-meta {
+        display: flex;
+        gap: 32px;
+        flex-wrap: wrap;
+      }
+      .hero-meta-item {
+        text-align: left;
+      }
+      .hero-meta-item .label {
+        font-size: 10px;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: var(--muted);
+      }
+      .hero-meta-item .value {
+        font-size: 13px;
+        color: var(--text);
+        margin-top: 2px;
+        font-weight: 500;
+      }
+      .hero-meta-item .value.green {
+        color: var(--green);
+      }
+      .hero-meta-item .value.blue {
+        color: var(--blue);
+      }
+
+      /* ── Content ─────────────────────────────────────── */
+      #content {
+        padding: 0 64px 80px;
+      }
+
+      /* ── Section ─────────────────────────────────────── */
+      .section {
+        padding-top: 64px;
+      }
+
+      .section-header {
+        display: flex;
+        align-items: baseline;
+        gap: 16px;
+        margin-bottom: 32px;
+      }
+      .section-num {
+        font-family: "DM Mono", monospace;
+        font-size: 11px;
+        color: var(--blue);
+        background: rgba(59, 130, 246, 0.1);
+        border: 1px solid rgba(59, 130, 246, 0.2);
+        padding: 2px 8px;
+        border-radius: 4px;
+      }
+      .section-title {
+        font-family: "Syne", sans-serif;
+        font-size: 30px;
+        font-weight: 700;
+        color: var(--text);
+        letter-spacing: -0.5px;
+      }
+
+      .sub-title {
+        font-family: "Syne", sans-serif;
+        font-size: 18px;
+        font-weight: 600;
+        color: var(--text);
+        margin: 36px 0 16px;
+        padding-left: 12px;
+        border-left: 3px solid var(--blue);
+      }
+      .sub-sub-title {
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--muted2);
+        margin: 24px 0 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+      }
+
+      p.body {
+        font-size: 13px;
+        color: var(--muted2);
+        line-height: 1.8;
+        margin-bottom: 20px;
+        max-width: 740px;
+      }
+
+      /* ── Callout ─────────────────────────────────────── */
+      .callout {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-left: 3px solid var(--blue);
+        border-radius: 8px;
+        padding: 20px 24px;
+        margin: 24px 0;
+        font-size: 13px;
+        color: var(--muted2);
+        line-height: 1.8;
+      }
+      .callout.green {
+        border-left-color: var(--green);
+        background: rgba(16, 185, 129, 0.05);
+      }
+      .callout.purple {
+        border-left-color: var(--purple);
+        background: rgba(167, 139, 250, 0.05);
+      }
+      .callout.orange {
+        border-left-color: var(--orange);
+        background: rgba(245, 158, 11, 0.05);
+      }
+      .callout strong {
+        color: var(--text);
+        font-weight: 600;
+      }
+      .callout code {
+        background: var(--surface2);
+        color: var(--cyan);
+        padding: 1px 6px;
+        border-radius: 3px;
+        font-size: 12px;
+      }
+
+      /* ── Table ───────────────────────────────────────── */
+      .table-wrap {
+        overflow-x: auto;
+        margin: 20px 0;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 12.5px;
+      }
+      thead tr {
+        background: var(--surface2);
+        border-bottom: 1px solid var(--border);
+      }
+      thead th {
+        padding: 12px 16px;
+        text-align: left;
+        font-family: "Syne", sans-serif;
+        font-size: 11px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--muted2);
+        white-space: nowrap;
+      }
+      tbody tr {
+        border-bottom: 1px solid rgba(31, 45, 69, 0.6);
+        transition: background 0.1s;
+      }
+      tbody tr:hover {
+        background: var(--surface2);
+      }
+      td {
+        padding: 12px 16px;
+        color: var(--muted2);
+        vertical-align: top;
+        line-height: 1.6;
+      }
+      td:first-child {
+        color: var(--text);
+        font-weight: 500;
+        white-space: nowrap;
+      }
+      td .badge {
+        display: inline-block;
+        font-size: 10px;
+        padding: 2px 8px;
+        border-radius: 10px;
+        font-weight: 600;
+        margin-left: 6px;
+        vertical-align: middle;
+      }
+      .badge-blue {
+        background: rgba(59, 130, 246, 0.15);
+        color: var(--blue);
+      }
+      .badge-green {
+        background: rgba(16, 185, 129, 0.15);
+        color: var(--green);
+      }
+      .badge-purple {
+        background: rgba(167, 139, 250, 0.15);
+        color: var(--purple);
+      }
+      .badge-orange {
+        background: rgba(245, 158, 11, 0.15);
+        color: var(--orange);
+      }
+      .badge-red {
+        background: rgba(248, 113, 113, 0.15);
+        color: var(--red);
+      }
+
+      /* ── Code Block ──────────────────────────────────── */
+      .code-block {
+        background: #060b14;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 20px 24px;
+        font-family: "DM Mono", monospace;
+        font-size: 12px;
+        color: var(--cyan);
+        margin: 20px 0;
+        overflow-x: auto;
+        line-height: 1.8;
+        position: relative;
+      }
+      .code-block .code-label {
+        position: absolute;
+        top: 10px;
+        right: 14px;
+        font-size: 10px;
+        color: var(--muted);
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+      }
+      .code-block .cm {
+        color: var(--muted);
+      }
+      .code-block .ck {
+        color: var(--purple);
+      }
+      .code-block .cv {
+        color: var(--orange);
+      }
+      .code-block .cs {
+        color: var(--green);
+      }
+
+      /* ── Feature Cards ───────────────────────────────── */
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+        gap: 16px;
+        margin: 24px 0;
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 20px;
+        transition:
+          border-color 0.2s,
+          transform 0.2s;
+      }
+      .card:hover {
+        border-color: var(--blue);
+        transform: translateY(-2px);
+      }
+      .card-icon {
+        font-size: 22px;
+        margin-bottom: 10px;
+      }
+      .card-title {
+        font-family: "Syne", sans-serif;
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--text);
+        margin-bottom: 6px;
+      }
+      .card-desc {
+        font-size: 11.5px;
+        color: var(--muted);
+        line-height: 1.6;
+      }
+
+      /* ── Flow Diagram ────────────────────────────────── */
+      .flow {
+        display: flex;
+        align-items: center;
+        gap: 0;
+        margin: 24px 0;
+        flex-wrap: wrap;
+        gap: 4px;
+      }
+      .flow-step {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 10px 16px;
+        font-size: 11.5px;
+        color: var(--text);
+        white-space: nowrap;
+      }
+      .flow-step.highlight {
+        background: rgba(59, 130, 246, 0.1);
+        border-color: rgba(59, 130, 246, 0.4);
+        color: var(--blue);
+      }
+      .flow-arrow {
+        color: var(--muted);
+        font-size: 14px;
+        padding: 0 4px;
+      }
+
+      /* ── Phase Timeline ──────────────────────────────── */
+      .phases {
+        margin: 24px 0;
+      }
+      .phase {
+        display: flex;
+        gap: 20px;
+        margin-bottom: 20px;
+        align-items: flex-start;
+      }
+      .phase-marker {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0;
+        flex-shrink: 0;
+      }
+      .phase-dot {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: "Syne", sans-serif;
+        font-size: 12px;
+        font-weight: 700;
+        flex-shrink: 0;
+      }
+      .phase-line {
+        width: 2px;
+        height: 40px;
+        background: var(--border);
+        margin-top: 0;
+      }
+      .phase-content {
+        flex: 1;
+        padding-top: 4px;
+      }
+      .phase-label {
+        font-family: "Syne", sans-serif;
+        font-size: 14px;
+        font-weight: 700;
+        color: var(--text);
+        margin-bottom: 4px;
+      }
+      .phase-desc {
+        font-size: 12px;
+        color: var(--muted2);
+        line-height: 1.6;
+      }
+      .phase-items {
+        font-size: 11.5px;
+        color: var(--muted);
+        margin-top: 6px;
+      }
+
+      /* ── Agent Section ───────────────────────────────── */
+      .agent-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+        margin: 24px 0;
+      }
+      .agent-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 20px;
+        position: relative;
+        overflow: hidden;
+      }
+      .agent-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 2px;
+      }
+      .agent-card.blue::before {
+        background: var(--blue);
+      }
+      .agent-card.green::before {
+        background: var(--green);
+      }
+      .agent-card.purple::before {
+        background: var(--purple);
+      }
+      .agent-card.orange::before {
+        background: var(--orange);
+      }
+      .agent-card.cyan::before {
+        background: var(--cyan);
+      }
+      .agent-card.red::before {
+        background: var(--red);
+      }
+      .agent-name {
+        font-family: "Syne", sans-serif;
+        font-size: 14px;
+        font-weight: 700;
+        color: var(--text);
+        margin-bottom: 6px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .agent-role {
+        font-size: 11px;
+        color: var(--muted);
+        margin-bottom: 10px;
+      }
+      .agent-triggers {
+        font-size: 11.5px;
+        color: var(--muted2);
+        line-height: 1.7;
+      }
+      .agent-triggers li {
+        margin-left: 14px;
+        margin-bottom: 2px;
+      }
+
+      /* ── DB Schema ───────────────────────────────────── */
+      .schema-table {
+        font-family: "DM Mono", monospace;
+      }
+      .schema-table td:first-child {
+        color: var(--cyan);
+      }
+      .schema-table td:nth-child(2) {
+        color: var(--purple);
+        font-size: 11.5px;
+      }
+      .schema-table td:nth-child(3) {
+        color: var(--muted);
+        font-size: 11.5px;
+      }
+
+      /* ── Stack Badges ────────────────────────────────── */
+      .stack-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+        gap: 12px;
+        margin: 20px 0;
+      }
+      .stack-item {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 14px 16px;
+        display: flex;
+        gap: 12px;
+        align-items: center;
+      }
+      .stack-icon {
+        font-size: 20px;
+        flex-shrink: 0;
+      }
+      .stack-name {
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--text);
+      }
+      .stack-use {
+        font-size: 10.5px;
+        color: var(--muted);
+        margin-top: 1px;
+      }
+
+      /* ── Divider ─────────────────────────────────────── */
+      .sec-divider {
+        border: none;
+        border-top: 1px solid var(--border);
+        margin: 48px 0 0;
+      }
+
+      /* ── Scrollbar ───────────────────────────────────── */
+      ::-webkit-scrollbar {
+        width: 6px;
+      }
+      ::-webkit-scrollbar-track {
+        background: var(--bg);
+      }
+      ::-webkit-scrollbar-thumb {
+        background: var(--border);
+        border-radius: 3px;
+      }
+
+      /* ── Active Section Highlight ────────────────────── */
+      .section {
+        scroll-margin-top: 24px;
+      }
+
+      @media print {
+        #sidebar {
+          display: none;
+        }
+        #main {
+          margin-left: 0;
+          max-width: 100%;
+        }
+        #hero {
+          padding: 40px;
+        }
+        #content {
+          padding: 0 40px 40px;
+        }
+      }
+
+      /* ── Mobile Topbar ───────────────────────────────── */
+      #topbar {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 56px;
+        background: var(--surface);
+        border-bottom: 1px solid var(--border);
+        z-index: 200;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 20px;
+      }
+      .topbar-logo {
+        font-family: "Syne", sans-serif;
+        font-size: 18px;
+        font-weight: 800;
+        color: var(--text);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .topbar-dot {
+        width: 20px;
+        height: 20px;
+        background: var(--blue);
+        border-radius: 50%;
+        box-shadow: 0 0 10px var(--blue);
+        flex-shrink: 0;
+      }
+      #hamburger {
+        background: none;
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        color: var(--text);
+        padding: 8px 10px;
+        cursor: pointer;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+      #hamburger span {
+        display: block;
+        width: 18px;
+        height: 2px;
+        background: var(--text);
+        border-radius: 2px;
+        transition: all 0.25s;
+      }
+      #hamburger.open span:nth-child(1) {
+        transform: translateY(6px) rotate(45deg);
+      }
+      #hamburger.open span:nth-child(2) {
+        opacity: 0;
+      }
+      #hamburger.open span:nth-child(3) {
+        transform: translateY(-6px) rotate(-45deg);
+      }
+
+      /* Overlay */
+      #overlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.6);
+        z-index: 150;
+        opacity: 0;
+        transition: opacity 0.25s;
+      }
+      #overlay.visible {
+        opacity: 1;
+      }
+
+      /* ── Responsive Breakpoints ──────────────────────── */
+      @media (max-width: 900px) {
+        /* Show topbar, hide sidebar by default */
+        #topbar {
+          display: flex;
+        }
+        #overlay {
+          display: block;
+          pointer-events: none;
+        }
+        #overlay.visible {
+          pointer-events: all;
+        }
+
+        #sidebar {
+          transform: translateX(-100%);
+          transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+          top: 0;
+          z-index: 180;
+          width: 280px;
+        }
+        #sidebar.open {
+          transform: translateX(0);
+        }
+
+        #main {
+          margin-left: 0;
+          max-width: 100%;
+          padding-top: 56px;
+        }
+
+        #hero {
+          padding: 40px 24px 36px;
+        }
+        .hero-title {
+          font-size: 38px;
+          letter-spacing: -1px;
+        }
+        .hero-subtitle {
+          font-size: 16px;
+        }
+        .hero-meta {
+          gap: 20px;
+        }
+        .hero-tag {
+          font-size: 10px;
+        }
+
+        #content {
+          padding: 0 24px 60px;
+        }
+
+        .section {
+          padding-top: 48px;
+        }
+        .section-title {
+          font-size: 22px;
+        }
+        .sub-title {
+          font-size: 15px;
+        }
+
+        .agent-grid {
+          grid-template-columns: 1fr;
+        }
+        .cards {
+          grid-template-columns: 1fr 1fr;
+        }
+        .stack-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+
+        .flow {
+          gap: 6px;
+        }
+        .flow-step {
+          font-size: 10.5px;
+          padding: 8px 10px;
+        }
+
+        p.body {
+          max-width: 100%;
+        }
+
+        .code-block {
+          font-size: 11px;
+          padding: 16px;
+        }
+      }
+
+      @media (max-width: 600px) {
+        #hero {
+          padding: 32px 16px 28px;
+        }
+        .hero-title {
+          font-size: 30px;
+          letter-spacing: -0.5px;
+        }
+        .hero-subtitle {
+          font-size: 14px;
+          margin-bottom: 24px;
+        }
+        .hero-meta {
+          gap: 14px;
+        }
+        .hero-meta-item .value {
+          font-size: 11px;
+        }
+
+        #content {
+          padding: 0 16px 48px;
+        }
+
+        .section {
+          padding-top: 40px;
+        }
+        .section-title {
+          font-size: 19px;
+        }
+        .section-header {
+          gap: 10px;
+        }
+
+        .cards {
+          grid-template-columns: 1fr;
+        }
+        .stack-grid {
+          grid-template-columns: 1fr;
+        }
+        .agent-grid {
+          grid-template-columns: 1fr;
+        }
+
+        /* Stack flow vertically on tiny screens */
+        .flow {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 4px;
+        }
+        .flow-arrow {
+          transform: rotate(90deg);
+          margin-left: 20px;
+        }
+        .flow-step {
+          white-space: normal;
+          width: 100%;
+        }
+
+        /* Tables: smaller padding */
+        th,
+        td {
+          padding: 10px 10px;
+          font-size: 11.5px;
+        }
+        thead th {
+          font-size: 10px;
+        }
+        td:first-child {
+          white-space: normal;
+        }
+
+        .code-block {
+          font-size: 10.5px;
+          padding: 14px 12px;
+          border-radius: 6px;
+        }
+        .code-block .code-label {
+          font-size: 9px;
+        }
+
+        .callout {
+          padding: 16px;
+          font-size: 12px;
+        }
+
+        .phase {
+          gap: 14px;
+        }
+        .phase-dot {
+          width: 28px;
+          height: 28px;
+          font-size: 11px;
+        }
+        .phase-label {
+          font-size: 13px;
+        }
+
+        .sub-title {
+          font-size: 14px;
+          margin: 24px 0 12px;
+        }
+
+        .sidebar-logo {
+          padding: 20px 16px 16px;
+        }
+        .sidebar-nav {
+          padding: 10px 0;
+        }
+        .nav-item {
+          padding: 10px 16px;
+          font-size: 12px;
+        }
+        .nav-section-label {
+          padding: 10px 16px 4px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ── SIDEBAR ──────────────────────────────────────────────────────────── -->
+    <aside id="sidebar">
+      <div class="sidebar-logo">
+        <div class="logo-mark">
+          <div class="logo-dot"></div>
+          AbabilPay
+        </div>
+        <div class="logo-version">Product Docs · v1.0 · May 2026</div>
       </div>
-    </div>
 
-    <div class="agent-card green">
-      <div class="agent-name">🔄 Auto-Convert Agent</div>
-      <div class="agent-role">Swap executor for non-USDC deposits</div>
-      <div class="agent-triggers">
-        <ul>
-          <li>Triggered on every non-USDC deposit event</li>
-          <li>Fetches best quote from 1inch / 0x</li>
-          <li>Enforces 0.5% slippage limit</li>
-          <li>Executes swap and credits USDC to wallet</li>
-          <li>Notifies user via push after conversion</li>
-        </ul>
+      <nav class="sidebar-nav">
+        <div class="nav-section-label">Overview</div>
+        <a class="nav-item active" href="#overview"
+          ><span class="nav-icon">◎</span> Executive Summary
+          <span class="nav-num">01</span></a
+        >
+        <a class="nav-item" href="#users"
+          ><span class="nav-icon">◈</span> User Types
+          <span class="nav-num">02</span></a
+        >
+        <a class="nav-item" href="#stack"
+          ><span class="nav-icon">◇</span> Tech Stack
+          <span class="nav-num">03</span></a
+        >
+
+        <div class="nav-section-label">Core Features</div>
+        <a class="nav-item" href="#auth"
+          ><span class="nav-icon">◉</span> Auth & Onboarding
+          <span class="nav-num">04</span></a
+        >
+        <a class="nav-item" href="#wallet"
+          ><span class="nav-icon">▣</span> Unified Wallet
+          <span class="nav-num">05</span></a
+        >
+        <a class="nav-item" href="#convert"
+          ><span class="nav-icon">⟳</span> Auto Convert
+          <span class="nav-num">06</span></a
+        >
+        <a class="nav-item" href="#bridge"
+          ><span class="nav-icon">⌁</span> Bridge (CCTP)
+          <span class="nav-num">07</span></a
+        >
+        <a class="nav-item" href="#ramp"
+          ><span class="nav-icon">↕</span> On/Off Ramp
+          <span class="nav-num">08</span></a
+        >
+        <a class="nav-item" href="#invoice"
+          ><span class="nav-icon">▤</span> Invoice System
+          <span class="nav-num">09</span></a
+        >
+        <a class="nav-item" href="#split"
+          ><span class="nav-icon">◑</span> Split Payment
+          <span class="nav-num">10</span></a
+        >
+
+        <div class="nav-section-label">Commerce & AI</div>
+        <a class="nav-item" href="#ecommerce"
+          ><span class="nav-icon">▦</span> E-Commerce Suite
+          <span class="nav-num">11</span></a
+        >
+        <a class="nav-item" href="#payroll"
+          ><span class="nav-icon">▧</span> Payroll & Bulk Pay
+          <span class="nav-num">12</span></a
+        >
+        <a class="nav-item" href="#agents"
+          ><span class="nav-icon">◈</span> AI Agent System
+          <span class="nav-num">13</span></a
+        >
+
+        <div class="nav-section-label">Data & Infra</div>
+        <a class="nav-item" href="#database"
+          ><span class="nav-icon">▪</span> Supabase Schema
+          <span class="nav-num">14</span></a
+        >
+        <a class="nav-item" href="#api"
+          ><span class="nav-icon">⌗</span> API & Webhooks
+          <span class="nav-num">15</span></a
+        >
+        <a class="nav-item" href="#roadmap"
+          ><span class="nav-icon">▷</span> Roadmap
+          <span class="nav-num">16</span></a
+        >
+      </nav>
+
+      <div class="sidebar-footer">
+        Built on <span>Circle APIs</span> + <span>Supabase</span><br />AI by
+        <span>Anthropic Claude</span>
       </div>
-    </div>
+    </aside>
 
-    <div class="agent-card orange">
-      <div class="agent-name">📬 Invoice Follow-Up Agent</div>
-      <div class="agent-role">Autonomous invoice reminder and collection</div>
-      <div class="agent-triggers">
-        <ul>
-          <li>Monitors all invoices with status = Sent</li>
-          <li>Sends email reminder 3 days before due date</li>
-          <li>Sends final reminder 1 day before due date</li>
-          <li>Marks invoice Overdue and notifies merchant</li>
-          <li>Drafts personalized follow-up email via Claude</li>
-        </ul>
+    <!-- ── MAIN ──────────────────────────────────────────────────────────────── -->
+    <main id="main">
+      <!-- HERO -->
+      <section id="hero">
+        <div class="hero-tag">
+          <div class="dot-pulse"></div>
+          Internal Product Document · Confidential
+        </div>
+        <h1 class="hero-title">Ababil<em>Pay</em></h1>
+        <p class="hero-subtitle">"One Wallet. Any Chain. Any Business."</p>
+        <div class="hero-meta">
+          <div class="hero-meta-item">
+            <div class="label">Version</div>
+            <div class="value blue">v1.0 Draft</div>
+          </div>
+          <div class="hero-meta-item">
+            <div class="label">Status</div>
+            <div class="value green">● Active Planning</div>
+          </div>
+          <div class="hero-meta-item">
+            <div class="label">Core Infrastructure</div>
+            <div class="value">Circle APIs + Supabase + AI Agents</div>
+          </div>
+          <div class="hero-meta-item">
+            <div class="label">Target Market</div>
+            <div class="value">E-Commerce · SaaS · Remote Teams</div>
+          </div>
+          <div class="hero-meta-item">
+            <div class="label">Primary Currency</div>
+            <div class="value">USDC (all chains)</div>
+          </div>
+        </div>
+      </section>
+
+      <div id="content">
+        <!-- ── 01 EXECUTIVE SUMMARY ─────────────────────────────────────────────── -->
+        <section id="overview" class="section">
+          <div class="section-header">
+            <span class="section-num">01</span>
+            <h2 class="section-title">Executive Summary</h2>
+          </div>
+
+          <p class="body">
+            AbabilPay is a USDC-native, multichain-abstracted payment
+            infrastructure platform. It is built on Circle's developer APIs for
+            wallet and payment operations,
+            <strong style="color: var(--text)">Supabase</strong> as the primary
+            backend database and auth layer, and an integrated
+            <strong style="color: var(--text)">AI Agent system</strong> for
+            intelligent automation. Merchants accept crypto with zero volatility
+            risk. Consumers get a unified wallet that works across every
+            blockchain — invisibly.
+          </p>
+
+          <div class="callout">
+            <strong>Core Value Proposition:</strong> AbabilPay is Stripe for the
+            crypto economy — USDC-native, multichain-ready, zero volatility for
+            merchants, and AI-powered for autonomous operations. Everything
+            inside the app is denominated in USDC. Any token deposited
+            auto-converts. Any chain is abstracted away.
+          </div>
+
+          <h3 class="sub-title">Problem Statement</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Pain Point</th>
+                  <th>Description</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Volatility Risk</td>
+                  <td>
+                    Merchants accepting crypto face constant price swings making
+                    revenue unpredictable and unsettling.
+                  </td>
+                </tr>
+                <tr>
+                  <td>Chain Fragmentation</td>
+                  <td>
+                    Payments arrive on ETH, Polygon, Solana — different chains
+                    creating reconciliation and UX nightmares.
+                  </td>
+                </tr>
+                <tr>
+                  <td>Integration Complexity</td>
+                  <td>
+                    Adding crypto checkout to Shopify or WooCommerce requires
+                    deep blockchain expertise most merchants lack.
+                  </td>
+                </tr>
+                <tr>
+                  <td>No Unified Wallet UX</td>
+                  <td>
+                    Users manage separate wallets per chain, juggling seed
+                    phrases, gas tokens, and different interfaces.
+                  </td>
+                </tr>
+                <tr>
+                  <td>Manual Operations</td>
+                  <td>
+                    Invoice follow-ups, payment retries, FX conversion, and
+                    reporting are all done manually today.
+                  </td>
+                </tr>
+                <tr>
+                  <td>Zero Smart Insights</td>
+                  <td>
+                    Merchants have no AI-driven analytics for fraud detection,
+                    cash flow forecasting, or payment optimization.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 class="sub-title">How AbabilPay Solves These</h3>
+          <div class="cards">
+            <div class="card">
+              <div class="card-icon">⟳</div>
+              <div class="card-title">Auto USDC Convert</div>
+              <div class="card-desc">
+                Any deposited token instantly swaps to USDC. Merchants always
+                receive stable value.
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-icon">⌁</div>
+              <div class="card-title">Chain Abstraction</div>
+              <div class="card-desc">
+                Circle CCTP bridges USDC natively. Users never think about which
+                chain they're on.
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-icon">▦</div>
+              <div class="card-title">One-Click Plugins</div>
+              <div class="card-desc">
+                Shopify App Store + WooCommerce plugin. Merchants set up in
+                under 5 minutes.
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-icon">◉</div>
+              <div class="card-title">Dev Controlled Wallets</div>
+              <div class="card-desc">
+                Circle manages keys. Users never see a seed phrase. UX feels
+                like a bank app.
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-icon">◈</div>
+              <div class="card-title">AI Agent Layer</div>
+              <div class="card-desc">
+                Autonomous agents handle invoicing, fraud, reminders, and cash
+                flow forecasting.
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-icon">▤</div>
+              <div class="card-title">Full Supabase Backend</div>
+              <div class="card-desc">
+                PostgreSQL + Auth + Realtime + Storage + pgvector — all in one
+                managed platform.
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <hr class="sec-divider" />
+
+        <!-- ── 02 USER TYPES ─────────────────────────────────────────────────────── -->
+        <section id="users" class="section">
+          <div class="section-header">
+            <span class="section-num">02</span>
+            <h2 class="section-title">User Types & Roles</h2>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>User Type</th>
+                  <th>Who They Are</th>
+                  <th>Primary Goals</th>
+                  <th>Key Features</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Consumer</td>
+                  <td>Individual end users</td>
+                  <td>Pay merchants, send/receive USDC, manage wallet</td>
+                  <td>Wallet, Bridge, Split, On-Ramp</td>
+                </tr>
+                <tr>
+                  <td>Merchant</td>
+                  <td>E-commerce stores, freelancers</td>
+                  <td>Accept payments, issue invoices, track revenue</td>
+                  <td>Dashboard, Invoice, Plugins, Off-Ramp</td>
+                </tr>
+                <tr>
+                  <td>Developer</td>
+                  <td>Shopify/WooCommerce builders</td>
+                  <td>Integrate payments into apps or stores</td>
+                  <td>REST API, SDKs, Webhooks, Sandbox</td>
+                </tr>
+                <tr>
+                  <td>Enterprise</td>
+                  <td>Large businesses, DAO treasuries</td>
+                  <td>Bulk payments, payroll, multi-sig approvals</td>
+                  <td>Payroll Module, Multi-sig, White-label</td>
+                </tr>
+                <tr>
+                  <td>
+                    AI Agent <span class="badge badge-purple">System</span>
+                  </td>
+                  <td>Autonomous system actor</td>
+                  <td>Automate tasks, detect anomalies, trigger actions</td>
+                  <td>Agent Orchestrator, Supabase, Circle API</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <hr class="sec-divider" />
+
+        <!-- ── 03 TECH STACK ─────────────────────────────────────────────────────── -->
+        <section id="stack" class="section">
+          <div class="section-header">
+            <span class="section-num">03</span>
+            <h2 class="section-title">Technology Stack</h2>
+          </div>
+
+          <div class="stack-grid">
+            <div class="stack-item">
+              <div class="stack-icon">▲</div>
+              <div>
+                <div class="stack-name">Next.js 14</div>
+                <div class="stack-use">Web Frontend (TypeScript)</div>
+              </div>
+            </div>
+            <div class="stack-item">
+              <div class="stack-icon">⬡</div>
+              <div>
+                <div class="stack-name">React Native</div>
+                <div class="stack-use">iOS & Android (Expo)</div>
+              </div>
+            </div>
+            <div class="stack-item">
+              <div class="stack-icon">⚡</div>
+              <div>
+                <div class="stack-name">Fastify + Node.js</div>
+                <div class="stack-use">Backend REST API</div>
+              </div>
+            </div>
+            <div class="stack-item">
+              <div class="stack-icon">🟩</div>
+              <div>
+                <div class="stack-name">Supabase</div>
+                <div class="stack-use">DB · Auth · Realtime · Storage</div>
+              </div>
+            </div>
+            <div class="stack-item">
+              <div class="stack-icon">◎</div>
+              <div>
+                <div class="stack-name">Circle APIs</div>
+                <div class="stack-use">Wallets · USDC · CCTP · Ramp</div>
+              </div>
+            </div>
+            <div class="stack-item">
+              <div class="stack-icon">⟳</div>
+              <div>
+                <div class="stack-name">1inch / 0x API</div>
+                <div class="stack-use">Token → USDC swap aggregator</div>
+              </div>
+            </div>
+            <div class="stack-item">
+              <div class="stack-icon">◈</div>
+              <div>
+                <div class="stack-name">Claude API</div>
+                <div class="stack-use">AI Agent intelligence layer</div>
+              </div>
+            </div>
+            <div class="stack-item">
+              <div class="stack-icon">⌗</div>
+              <div>
+                <div class="stack-name">pgvector</div>
+                <div class="stack-use">Supabase — AI agent memory</div>
+              </div>
+            </div>
+            <div class="stack-item">
+              <div class="stack-icon">✉</div>
+              <div>
+                <div class="stack-name">Resend API</div>
+                <div class="stack-use">Transactional email</div>
+              </div>
+            </div>
+            <div class="stack-item">
+              <div class="stack-icon">🔔</div>
+              <div>
+                <div class="stack-name">Firebase FCM</div>
+                <div class="stack-use">Mobile push notifications</div>
+              </div>
+            </div>
+            <div class="stack-item">
+              <div class="stack-icon">🛍</div>
+              <div>
+                <div class="stack-name">Shopify App</div>
+                <div class="stack-use">E-commerce plugin</div>
+              </div>
+            </div>
+            <div class="stack-item">
+              <div class="stack-icon">🔷</div>
+              <div>
+                <div class="stack-name">WordPress Plugin</div>
+                <div class="stack-use">WooCommerce integration</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="callout green">
+            <strong>Why Supabase?</strong> Supabase gives us PostgreSQL
+            (structured tx data), Auth (Google OAuth out of the box), Realtime
+            (live balance updates via WebSocket), Storage (invoice PDFs, KYC
+            docs), Edge Functions (webhook triggers, auto-convert jobs), and
+            <code>pgvector</code> (AI agent long-term memory) — all in one
+            managed platform with Row Level Security baked in.
+          </div>
+        </section>
+
+        <hr class="sec-divider" />
+
+        <!-- ── 04 AUTH ───────────────────────────────────────────────────────────── -->
+        <section id="auth" class="section">
+          <div class="section-header">
+            <span class="section-num">04</span>
+            <h2 class="section-title">Authentication & Onboarding</h2>
+          </div>
+          <p class="body">
+            Users sign in exclusively with Google OAuth via Supabase Auth. On
+            first login, AbabilPay automatically provisions a Circle Developer
+            Controlled Wallet and creates the user record in Supabase. KYC is
+            only triggered for on/off ramp access.
+          </p>
+
+          <div class="flow">
+            <div class="flow-step">Google Sign-In</div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step highlight">Supabase Auth</div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step">User Record Created</div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step highlight">Circle Wallet Provisioned</div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step">Role Selection</div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step highlight">Dashboard</div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Step</th>
+                  <th>Action</th>
+                  <th>Storage</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>1 — Google Sign-In</td>
+                  <td>Supabase Auth handles full OAuth flow</td>
+                  <td>
+                    <code style="color: var(--cyan)">users.google_id</code>
+                  </td>
+                </tr>
+                <tr>
+                  <td>2 — Wallet Create</td>
+                  <td>
+                    Circle API provisions developer-controlled wallet per chain
+                  </td>
+                  <td>
+                    <code style="color: var(--cyan)"
+                      >wallets.circle_wallet_id</code
+                    >
+                  </td>
+                </tr>
+                <tr>
+                  <td>3 — Role Setup</td>
+                  <td>
+                    User selects Consumer or Merchant; merchant store profile
+                    created
+                  </td>
+                  <td>
+                    <code style="color: var(--cyan)"
+                      >users.role, merchants.*</code
+                    >
+                  </td>
+                </tr>
+                <tr>
+                  <td>4 — KYC (Optional)</td>
+                  <td>Required for on/off ramp; ID document uploaded</td>
+                  <td>
+                    Supabase Storage +
+                    <code style="color: var(--cyan)">users.kyc_status</code>
+                  </td>
+                </tr>
+                <tr>
+                  <td>5 — Onboarding Done</td>
+                  <td>Redirect to appropriate dashboard based on role</td>
+                  <td>Session stored via Supabase Auth</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <hr class="sec-divider" />
+
+        <!-- ── 05 WALLET ─────────────────────────────────────────────────────────── -->
+        <section id="wallet" class="section">
+          <div class="section-header">
+            <span class="section-num">05</span>
+            <h2 class="section-title">Unified Smart Wallet</h2>
+          </div>
+          <p class="body">
+            Each user has one logical wallet showing a unified USDC balance
+            across all chains. Circle Programmable Wallets manages separate
+            accounts per chain under the hood. Supabase Realtime pushes balance
+            changes to the frontend instantly — no polling.
+          </p>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Feature</th>
+                  <th>Description</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Unified Balance View</td>
+                  <td>
+                    Aggregated USDC total from ETH, Polygon, Base, Arbitrum,
+                    Solana, Avalanche
+                  </td>
+                </tr>
+                <tr>
+                  <td>Per-Chain Breakdown</td>
+                  <td>Expandable panel showing balance breakdown by chain</td>
+                </tr>
+                <tr>
+                  <td>Dev Controlled Keys</td>
+                  <td>
+                    Circle manages private keys — users never see a seed phrase
+                  </td>
+                </tr>
+                <tr>
+                  <td>Realtime Sync</td>
+                  <td>
+                    Supabase Realtime subscription fires on every confirmed
+                    transaction
+                  </td>
+                </tr>
+                <tr>
+                  <td>Transaction History</td>
+                  <td>
+                    Full ledger from
+                    <code style="color: var(--cyan)">transactions</code> table —
+                    filter by chain, type, date range
+                  </td>
+                </tr>
+                <tr>
+                  <td>QR Receive</td>
+                  <td>
+                    Generate QR for any chain address for in-person or remote
+                    payments
+                  </td>
+                </tr>
+                <tr>
+                  <td>Address Book</td>
+                  <td>
+                    Save frequent recipient wallets stored in Supabase per user
+                  </td>
+                </tr>
+                <tr>
+                  <td>Multi-sig Support</td>
+                  <td>
+                    Enterprise accounts can require 2-of-3 approvals before any
+                    outgoing transfer
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <hr class="sec-divider" />
+
+        <!-- ── 06 AUTO CONVERT ───────────────────────────────────────────────────── -->
+        <section id="convert" class="section">
+          <div class="section-header">
+            <span class="section-num">06</span>
+            <h2 class="section-title">
+              Auto-Convert Any Token → USDC on Deposit
+            </h2>
+          </div>
+          <p class="body">
+            Flagship feature. When any non-USDC token is deposited, AbabilPay
+            automatically swaps it to USDC via 1inch or 0x aggregator before
+            crediting the wallet. The merchant and user always see a pure USDC
+            balance. Everything inside the app is USDC.
+          </p>
+
+          <div class="flow">
+            <div class="flow-step">Deposit Detected</div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step highlight">Supabase Edge Fn</div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step">1inch Quote</div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step highlight">Swap Executed</div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step">USDC Credited</div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step highlight">Supabase Logged</div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step">Realtime UI Push</div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Mode</th>
+                  <th>Behavior</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>
+                    Always Convert
+                    <span class="badge badge-green">Default</span>
+                  </td>
+                  <td>
+                    Every non-USDC deposit is instantly swapped. Zero user
+                    action needed.
+                  </td>
+                </tr>
+                <tr>
+                  <td>Manual Confirm</td>
+                  <td>
+                    User receives notification and approves swap before
+                    execution
+                  </td>
+                </tr>
+                <tr>
+                  <td>Threshold Mode</td>
+                  <td>
+                    Convert only if token value exceeds a user-defined USD
+                    amount
+                  </td>
+                </tr>
+                <tr>
+                  <td>Slippage Protection</td>
+                  <td>
+                    Max 0.5% slippage enforced. If exceeded, swap is queued and
+                    retried after 60 seconds
+                  </td>
+                </tr>
+                <tr>
+                  <td>Supported Tokens</td>
+                  <td>
+                    ETH, MATIC, SOL, BNB, USDT, DAI, WBTC, AVAX, ARB + any
+                    ERC-20 with 1inch liquidity
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <hr class="sec-divider" />
+
+        <!-- ── 07 BRIDGE ─────────────────────────────────────────────────────────── -->
+        <section id="bridge" class="section">
+          <div class="section-header">
+            <span class="section-num">07</span>
+            <h2 class="section-title">Cross-Chain Bridge (Circle CCTP)</h2>
+          </div>
+          <p class="body">
+            Built on Circle's Cross-Chain Transfer Protocol (CCTP). Native USDC
+            burns on the source chain and mints on destination — no wrapped
+            tokens, no bridge exploit risk. The AI Agent auto-selects the
+            optimal route.
+          </p>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Feature</th>
+                  <th>Detail</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>CCTP Native</td>
+                  <td>
+                    Circle burns USDC on source and mints on destination — no
+                    wrapped assets or third-party bridges
+                  </td>
+                </tr>
+                <tr>
+                  <td>Supported Routes</td>
+                  <td>
+                    ETH ↔ Polygon ↔ Base ↔ Arbitrum ↔ Avalanche ↔ Solana (all
+                    pairs bidirectional)
+                  </td>
+                </tr>
+                <tr>
+                  <td>AI Route Selection</td>
+                  <td>
+                    AI Agent picks cheapest + fastest route based on real-time
+                    gas and liquidity data
+                  </td>
+                </tr>
+                <tr>
+                  <td>Gas Abstraction</td>
+                  <td>
+                    AbabilPay sponsors gas; fee deducted from USDC amount (shown
+                    to user before confirm)
+                  </td>
+                </tr>
+                <tr>
+                  <td>Status Tracking</td>
+                  <td>
+                    Live bridge progress shown in UI via Supabase Realtime
+                    updates
+                  </td>
+                </tr>
+                <tr>
+                  <td>Time Estimates</td>
+                  <td>
+                    Estimated arrival shown before confirmation (typically 10–30
+                    seconds on CCTP v2)
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <hr class="sec-divider" />
+
+        <!-- ── 08 RAMP ───────────────────────────────────────────────────────────── -->
+        <section id="ramp" class="section">
+          <div class="section-header">
+            <span class="section-num">08</span>
+            <h2 class="section-title">On / Off Ramp</h2>
+          </div>
+          <p class="body">
+            Circle's Payments API powers fiat ↔ USDC conversion. KYC is verified
+            once and stored in Supabase Storage. Limits scale with KYC level.
+          </p>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Direction</th>
+                  <th>Supported Methods</th>
+                  <th>Regions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>On-Ramp (Fiat → USDC)</td>
+                  <td>Credit card, debit card, bank wire (ACH / SEPA)</td>
+                  <td>US, EU, UK</td>
+                </tr>
+                <tr>
+                  <td>Off-Ramp (USDC → Fiat)</td>
+                  <td>
+                    Bank transfer to verified account; local currency settlement
+                  </td>
+                  <td>US, EU, UK</td>
+                </tr>
+                <tr>
+                  <td>Limits — KYC Level 1</td>
+                  <td>Up to $1,000 / day</td>
+                  <td>All regions</td>
+                </tr>
+                <tr>
+                  <td>Limits — KYC Level 2</td>
+                  <td>Up to $50,000 / day</td>
+                  <td>All regions</td>
+                </tr>
+                <tr>
+                  <td>Fees</td>
+                  <td>
+                    1.5% on-ramp · 0.8% off-ramp (shown before confirmation)
+                  </td>
+                  <td>—</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <hr class="sec-divider" />
+
+        <!-- ── 09 INVOICE ────────────────────────────────────────────────────────── -->
+        <section id="invoice" class="section">
+          <div class="section-header">
+            <span class="section-num">09</span>
+            <h2 class="section-title">Invoice System</h2>
+          </div>
+          <p class="body">
+            Full-featured invoicing for merchants. Invoices stored in Supabase,
+            PDFs generated server-side and saved to Supabase Storage. Customers
+            pay with any token via a payment link — merchant always receives
+            USDC. AI Agent handles automatic follow-ups.
+          </p>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Feature</th>
+                  <th>Description</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Invoice Creation</td>
+                  <td>
+                    Line items, due date, notes, tax fields — stored in
+                    <code style="color: var(--cyan)">invoices</code> +
+                    <code style="color: var(--cyan)">invoice_items</code> tables
+                  </td>
+                </tr>
+                <tr>
+                  <td>Payment Link</td>
+                  <td>
+                    Unique URL — customer pays with any token, merchant receives
+                    USDC
+                  </td>
+                </tr>
+                <tr>
+                  <td>PDF Generation</td>
+                  <td>
+                    Auto-generated, merchant-branded PDF stored in Supabase
+                    Storage
+                  </td>
+                </tr>
+                <tr>
+                  <td>Email Delivery</td>
+                  <td>Sent via Resend API with merchant logo and branding</td>
+                </tr>
+                <tr>
+                  <td>Status Lifecycle</td>
+                  <td>Draft → Sent → Viewed → Paid / Overdue / Cancelled</td>
+                </tr>
+                <tr>
+                  <td>Recurring Invoices</td>
+                  <td>
+                    Subscription billing — auto-creates on schedule (weekly /
+                    monthly / yearly)
+                  </td>
+                </tr>
+                <tr>
+                  <td>Partial Payments</td>
+                  <td>
+                    Invoice stays open until fully settled; partial amounts
+                    tracked per transaction
+                  </td>
+                </tr>
+                <tr>
+                  <td>Multi-currency Display</td>
+                  <td>
+                    Display in USD, EUR, GBP, BDT etc. — always settle in USDC
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    AI Auto Follow-Up <span class="badge badge-purple">AI</span>
+                  </td>
+                  <td>
+                    Agent sends reminder emails at 3 days before, 1 day before,
+                    and on overdue date
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <hr class="sec-divider" />
+
+        <!-- ── 10 SPLIT ──────────────────────────────────────────────────────────── -->
+        <section id="split" class="section">
+          <div class="section-header">
+            <span class="section-num">10</span>
+            <h2 class="section-title">Split Payment</h2>
+          </div>
+          <p class="body">
+            Group bill splitting. A split session is created in Supabase, a
+            shareable link generated, and each participant pays their share
+            independently with any token (auto-converted to USDC). Organizer
+            sees a live Supabase Realtime dashboard.
+          </p>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Feature</th>
+                  <th>Description</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Create Split</td>
+                  <td>
+                    Set total, participant count, and custom note. Stored in
+                    <code style="color: var(--cyan)">splits</code> table.
+                  </td>
+                </tr>
+                <tr>
+                  <td>Share Link / QR</td>
+                  <td>
+                    Each participant pays their share in any token —
+                    auto-converts to USDC
+                  </td>
+                </tr>
+                <tr>
+                  <td>Equal or Custom</td>
+                  <td>
+                    Equal division or manually assign amounts per participant
+                  </td>
+                </tr>
+                <tr>
+                  <td>Live Tracking</td>
+                  <td>Supabase Realtime updates who has paid in real-time</td>
+                </tr>
+                <tr>
+                  <td>Expiry</td>
+                  <td>
+                    Sessions expire after 7 days (configurable) if not fully
+                    funded
+                  </td>
+                </tr>
+                <tr>
+                  <td>Auto Payout</td>
+                  <td>
+                    Once fully funded, USDC auto-transferred to organizer's
+                    wallet
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <hr class="sec-divider" />
+
+        <!-- ── 11 E-COMMERCE ─────────────────────────────────────────────────────── -->
+        <section id="ecommerce" class="section">
+          <div class="section-header">
+            <span class="section-num">11</span>
+            <h2 class="section-title">E-Commerce Payment Suite</h2>
+          </div>
+
+          <h3 class="sub-title">Shopify Plugin</h3>
+          <p class="body">
+            Published on the Shopify App Store. Merchant installs the app,
+            connects via OAuth, and crypto checkout appears automatically
+            alongside Stripe/PayPal at checkout.
+          </p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Feature</th>
+                  <th>Detail</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Install</td>
+                  <td>
+                    One-click from Shopify App Store; OAuth connects to
+                    AbabilPay merchant account
+                  </td>
+                </tr>
+                <tr>
+                  <td>Checkout Widget</td>
+                  <td>
+                    USDC / crypto payment option at Shopify checkout,
+                    customer-facing
+                  </td>
+                </tr>
+                <tr>
+                  <td>Auto-Convert</td>
+                  <td>Customer pays in any token; merchant receives USDC</td>
+                </tr>
+                <tr>
+                  <td>Order Sync</td>
+                  <td>
+                    Payment confirmed → Shopify order marked paid via Shopify
+                    Admin API
+                  </td>
+                </tr>
+                <tr>
+                  <td>Refunds</td>
+                  <td>
+                    Merchant initiates from AbabilPay dashboard; USDC returned
+                    to customer wallet
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 class="sub-title">WooCommerce Plugin</h3>
+          <p class="body">
+            WordPress plugin (.zip) installable from the WooCommerce plugins
+            panel. Identical features to the Shopify plugin, powered by the PHP
+            SDK and WooCommerce webhook integration.
+          </p>
+
+          <h3 class="sub-title">API & SDKs</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>SDK / API</th>
+                  <th>Details</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>REST API</td>
+                  <td>
+                    API key auth; rate-limited; documented at
+                    <code style="color: var(--cyan)">docs.ababilpay.io</code>
+                  </td>
+                </tr>
+                <tr>
+                  <td>JavaScript SDK</td>
+                  <td>npm package; Node.js + browser; full TypeScript types</td>
+                </tr>
+                <tr>
+                  <td>Python SDK</td>
+                  <td>
+                    PyPI package; async with httpx; ideal for backend
+                    integrations
+                  </td>
+                </tr>
+                <tr>
+                  <td>PHP SDK</td>
+                  <td>Composer package; Laravel + vanilla PHP support</td>
+                </tr>
+                <tr>
+                  <td>Webhooks</td>
+                  <td>
+                    HMAC-signed POST events:
+                    <code style="color: var(--cyan)">payment.completed</code>,
+                    <code style="color: var(--cyan)">invoice.paid</code>,
+                    <code style="color: var(--cyan)">refund.issued</code>
+                  </td>
+                </tr>
+                <tr>
+                  <td>Sandbox</td>
+                  <td>
+                    Full sandbox powered by Circle testnet + Supabase test
+                    project
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <hr class="sec-divider" />
+
+        <!-- ── 12 PAYROLL ────────────────────────────────────────────────────────── -->
+        <section id="payroll" class="section">
+          <div class="section-header">
+            <span class="section-num">12</span>
+            <h2 class="section-title">Payroll & Bulk Payment Module</h2>
+          </div>
+          <p class="body">
+            For businesses paying remote teams, DAO contributors, contractors,
+            or affiliates. Employer uploads a CSV or builds a recipient list in
+            the dashboard. One click executes all transfers atomically via
+            Circle's batch transfer API.
+          </p>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Feature</th>
+                  <th>Description</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>CSV Upload</td>
+                  <td>
+                    Columns: recipient wallet/email, amount USDC, note. Bulk
+                    resolve emails → wallets via Supabase lookup.
+                  </td>
+                </tr>
+                <tr>
+                  <td>One-Click Execute</td>
+                  <td>
+                    All transfers sent via Circle batch API; each logged
+                    individually in
+                    <code style="color: var(--cyan)">payroll_items</code>
+                  </td>
+                </tr>
+                <tr>
+                  <td>Multi-sig Approval</td>
+                  <td>
+                    Enterprise: batch requires 2-of-3 approvals before execution
+                  </td>
+                </tr>
+                <tr>
+                  <td>Status Dashboard</td>
+                  <td>
+                    Per-recipient status: Pending / Sent / Failed — with retry
+                    on failed
+                  </td>
+                </tr>
+                <tr>
+                  <td>Tax Export</td>
+                  <td>
+                    Generate CSV / PDF summary per batch for accounting; stored
+                    in Supabase Storage
+                  </td>
+                </tr>
+                <tr>
+                  <td>Scheduled Payroll</td>
+                  <td>
+                    Set recurring payroll (weekly/bi-weekly/monthly);
+                    auto-triggers via Supabase scheduled Edge Function
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    AI Anomaly Check <span class="badge badge-purple">AI</span>
+                  </td>
+                  <td>
+                    Agent flags unusual amounts or new recipient wallets before
+                    execution for merchant review
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <hr class="sec-divider" />
+
+        <!-- ── 13 AI AGENTS ──────────────────────────────────────────────────────── -->
+        <section id="agents" class="section">
+          <div class="section-header">
+            <span class="section-num">13</span>
+            <h2 class="section-title">AI Agent System</h2>
+          </div>
+
+          <p class="body">
+            AbabilPay's AI Agent layer is a multi-agent system built on Claude
+            (Anthropic) with LangChain for orchestration. Agents operate
+            autonomously on Supabase data, trigger Circle API actions, and
+            communicate with users via email/push. Each agent has a defined
+            role, tool set, and memory stored in
+            <code style="color: var(--cyan)">agent_memory</code> via pgvector
+            embeddings.
+          </p>
+
+          <div class="callout purple">
+            <strong>Architecture:</strong> A central
+            <strong>Orchestrator Agent</strong> receives system events from
+            Supabase Edge Functions and routes tasks to specialized sub-agents.
+            Each sub-agent has access to: Supabase read/write tools, Circle API
+            tools, Resend email tool, and push notification tool. All actions
+            are logged to the <code>agent_logs</code> table for full
+            auditability.
+          </div>
+
+          <h3 class="sub-title">Agent Roster</h3>
+          <div class="agent-grid">
+            <div class="agent-card blue">
+              <div class="agent-name">🧠 Orchestrator Agent</div>
+              <div class="agent-role">
+                Central event router and task coordinator
+              </div>
+              <div class="agent-triggers">
+                <ul>
+                  <li>Receives all Supabase webhook events</li>
+                  <li>Routes tasks to the correct sub-agent</li>
+                  <li>Handles priority queuing and retries</li>
+                  <li>
+                    Logs all decisions to
+                    <code style="color: var(--cyan)">agent_logs</code>
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="agent-card green">
+              <div class="agent-name">🔄 Auto-Convert Agent</div>
+              <div class="agent-role">Swap executor for non-USDC deposits</div>
+              <div class="agent-triggers">
+                <ul>
+                  <li>Triggered on every non-USDC deposit event</li>
+                  <li>Fetches best quote from 1inch / 0x</li>
+                  <li>Enforces 0.5% slippage limit</li>
+                  <li>Executes swap and credits USDC to wallet</li>
+                  <li>Notifies user via push after conversion</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="agent-card orange">
+              <div class="agent-name">📬 Invoice Follow-Up Agent</div>
+              <div class="agent-role">
+                Autonomous invoice reminder and collection
+              </div>
+              <div class="agent-triggers">
+                <ul>
+                  <li>Monitors all invoices with status = Sent</li>
+                  <li>Sends email reminder 3 days before due date</li>
+                  <li>Sends final reminder 1 day before due date</li>
+                  <li>Marks invoice Overdue and notifies merchant</li>
+                  <li>Drafts personalized follow-up email via Claude</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="agent-card red">
+              <div class="agent-name">🛡 Fraud Detection Agent</div>
+              <div class="agent-role">Real-time anomaly and risk detection</div>
+              <div class="agent-triggers">
+                <ul>
+                  <li>Monitors all outgoing transactions in real-time</li>
+                  <li>
+                    Flags unusual amounts vs. user history (pgvector similarity)
+                  </li>
+                  <li>Detects new destination wallets on large transfers</li>
+                  <li>
+                    Temporarily holds suspicious transfers for user confirmation
+                  </li>
+                  <li>
+                    Scores each transaction 0–100 risk; logs to agent_logs
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="agent-card purple">
+              <div class="agent-name">📊 Insights & Forecast Agent</div>
+              <div class="agent-role">
+                Merchant analytics and cash flow forecasting
+              </div>
+              <div class="agent-triggers">
+                <ul>
+                  <li>Runs nightly analysis on merchant transaction data</li>
+                  <li>Generates weekly revenue summary email</li>
+                  <li>30-day cash flow forecast using transaction history</li>
+                  <li>Detects top customers and revenue trends</li>
+                  <li>
+                    Suggests optimal invoice timing based on payment patterns
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="agent-card cyan">
+              <div class="agent-name">🌉 Bridge Route Agent</div>
+              <div class="agent-role">Optimal cross-chain route selection</div>
+              <div class="agent-triggers">
+                <ul>
+                  <li>Called on every bridge initiation request</li>
+                  <li>Fetches live gas prices across all supported chains</li>
+                  <li>Calculates total cost (gas + CCTP fee) per route</li>
+                  <li>
+                    Selects cheapest route meeting user's time requirement
+                  </li>
+                  <li>Falls back gracefully if Circle CCTP is congested</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <h3 class="sub-title">Agent Memory (pgvector)</h3>
+          <p class="body">
+            Each agent stores context as vector embeddings in the
+            <code style="color: var(--cyan)">agent_memory</code> table using
+            Supabase's pgvector extension. This enables semantic search over
+            past transactions, user behavior patterns, and merchant history —
+            giving agents long-term memory without expensive LLM context
+            windows.
+          </p>
+
+          <div class="code-block">
+            <div class="code-label">Supabase / pgvector</div>
+            <span class="cm"
+              >-- Agent stores a memory about user payment behavior</span
+            ><br />
+            <span class="ck">INSERT INTO</span> agent_memory (user_id, content,
+            embedding)<br />
+            <span class="ck">VALUES</span> (<br />
+            &nbsp;&nbsp;<span class="cs">'user-uuid'</span>,<br />
+            &nbsp;&nbsp;<span class="cs"
+              >'User typically sends $200–500 USDC to 3 recurring wallets on
+              Fridays'</span
+            >,<br />
+            &nbsp;&nbsp;openai_embedding(<span class="cs"
+              >'user payment pattern...'</span
+            >)<br />
+            );<br /><br />
+            <span class="cm"
+              >-- Fraud agent queries: find similar past patterns</span
+            ><br />
+            <span class="ck">SELECT</span> content
+            <span class="ck">FROM</span> agent_memory<br />
+            <span class="ck">WHERE</span> user_id =
+            <span class="cs">'user-uuid'</span><br />
+            <span class="ck">ORDER BY</span> embedding
+            <span class="cv">&lt;-&gt;</span> query_embedding<br />
+            <span class="ck">LIMIT</span> <span class="cv">5</span>;
+          </div>
+
+          <h3 class="sub-title">Agent Event Flow</h3>
+          <div class="flow">
+            <div class="flow-step">Supabase DB Event</div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step highlight">Edge Function Trigger</div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step">Orchestrator Agent</div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step highlight">Sub-Agent Invoked</div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step">Circle API / Email / Push</div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step highlight">agent_logs Written</div>
+          </div>
+        </section>
+
+        <hr class="sec-divider" />
+
+        <!-- ── 14 DATABASE ───────────────────────────────────────────────────────── -->
+        <section id="database" class="section">
+          <div class="section-header">
+            <span class="section-num">14</span>
+            <h2 class="section-title">Supabase Database Schema</h2>
+          </div>
+          <p class="body">
+            All application data lives in Supabase (PostgreSQL). Row Level
+            Security (RLS) policies enforce that users only access their own
+            data. Supabase Auth UID is the foreign key across all tables.
+          </p>
+
+          <div class="table-wrap">
+            <table class="schema-table">
+              <thead>
+                <tr>
+                  <th>Table</th>
+                  <th>Key Columns</th>
+                  <th>Purpose</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>users</td>
+                  <td>id, email, google_id, kyc_status, role, created_at</td>
+                  <td>All user accounts with Google OAuth link</td>
+                </tr>
+                <tr>
+                  <td>wallets</td>
+                  <td>
+                    id, user_id, circle_wallet_id, chain, balance_usdc,
+                    updated_at
+                  </td>
+                  <td>One row per wallet per chain per user</td>
+                </tr>
+                <tr>
+                  <td>transactions</td>
+                  <td>
+                    id, wallet_id, type, amount_usdc, token_in, chain, status,
+                    tx_hash, created_at
+                  </td>
+                  <td>Every payment, swap, bridge, deposit event</td>
+                </tr>
+                <tr>
+                  <td>invoices</td>
+                  <td>
+                    id, merchant_id, customer_email, amount_usdc, status,
+                    due_date, pdf_url
+                  </td>
+                  <td>Invoice lifecycle from draft to paid</td>
+                </tr>
+                <tr>
+                  <td>invoice_items</td>
+                  <td>
+                    id, invoice_id, description, quantity, unit_price_usdc
+                  </td>
+                  <td>Line items per invoice</td>
+                </tr>
+                <tr>
+                  <td>splits</td>
+                  <td>
+                    id, created_by, total_usdc, description, status, expires_at
+                  </td>
+                  <td>Group bill split sessions</td>
+                </tr>
+                <tr>
+                  <td>split_participants</td>
+                  <td>id, split_id, user_id, amount_usdc, paid_at</td>
+                  <td>Individual payment status per participant</td>
+                </tr>
+                <tr>
+                  <td>merchants</td>
+                  <td>
+                    id, user_id, store_name, shopify_domain, api_key_hash,
+                    webhook_secret
+                  </td>
+                  <td>Merchant profile and plugin config</td>
+                </tr>
+                <tr>
+                  <td>payroll_batches</td>
+                  <td>
+                    id, merchant_id, total_usdc, recipient_count, status,
+                    executed_at
+                  </td>
+                  <td>Bulk payment batch jobs</td>
+                </tr>
+                <tr>
+                  <td>payroll_items</td>
+                  <td>
+                    id, batch_id, recipient_wallet, amount_usdc, status, tx_hash
+                  </td>
+                  <td>Individual payroll line items</td>
+                </tr>
+                <tr>
+                  <td>agent_logs</td>
+                  <td>
+                    id, agent_type, action, context_json, result_json,
+                    risk_score, created_at
+                  </td>
+                  <td>Full audit trail of every AI agent action</td>
+                </tr>
+                <tr>
+                  <td>agent_memory</td>
+                  <td>
+                    id, user_id, content, embedding vector(1536), created_at
+                  </td>
+                  <td>pgvector embeddings for AI long-term memory</td>
+                </tr>
+                <tr>
+                  <td>webhooks</td>
+                  <td>
+                    id, merchant_id, url, events[], secret, last_status,
+                    last_fired_at
+                  </td>
+                  <td>Merchant webhook subscriptions</td>
+                </tr>
+                <tr>
+                  <td>notifications</td>
+                  <td>id, user_id, type, message, read, created_at</td>
+                  <td>In-app and push notification log</td>
+                </tr>
+                <tr>
+                  <td>address_book</td>
+                  <td>id, user_id, label, wallet_address, chain, created_at</td>
+                  <td>User's saved recipient wallets</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="callout green">
+            <strong>Supabase Realtime:</strong> The <code>transactions</code>,
+            <code>invoices</code>, <code>splits</code>, and
+            <code>notifications</code> tables all have Realtime enabled. The
+            frontend subscribes to user-scoped channels so balance and status
+            updates appear instantly without any polling.
+          </div>
+        </section>
+
+        <hr class="sec-divider" />
+
+        <!-- ── 15 API ─────────────────────────────────────────────────────────────── -->
+        <section id="api" class="section">
+          <div class="section-header">
+            <span class="section-num">15</span>
+            <h2 class="section-title">API & Webhooks</h2>
+          </div>
+
+          <h3 class="sub-title">Core API Endpoints</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Method</th>
+                  <th>Endpoint</th>
+                  <th>Description</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>POST</td>
+                  <td>
+                    <code style="color: var(--cyan)">/v1/payments/intent</code>
+                  </td>
+                  <td>Create a payment intent; returns payment link URL</td>
+                </tr>
+                <tr>
+                  <td>GET</td>
+                  <td>
+                    <code style="color: var(--cyan)">/v1/payments/:id</code>
+                  </td>
+                  <td>Get payment status and details</td>
+                </tr>
+                <tr>
+                  <td>POST</td>
+                  <td><code style="color: var(--cyan)">/v1/invoices</code></td>
+                  <td>Create a new invoice with line items</td>
+                </tr>
+                <tr>
+                  <td>POST</td>
+                  <td>
+                    <code style="color: var(--cyan)"
+                      >/v1/invoices/:id/send</code
+                    >
+                  </td>
+                  <td>Send invoice to customer via email</td>
+                </tr>
+                <tr>
+                  <td>POST</td>
+                  <td><code style="color: var(--cyan)">/v1/transfers</code></td>
+                  <td>Send USDC to wallet address or email</td>
+                </tr>
+                <tr>
+                  <td>POST</td>
+                  <td><code style="color: var(--cyan)">/v1/bridge</code></td>
+                  <td>Initiate cross-chain USDC bridge via CCTP</td>
+                </tr>
+                <tr>
+                  <td>POST</td>
+                  <td>
+                    <code style="color: var(--cyan)">/v1/payroll/batch</code>
+                  </td>
+                  <td>Submit a bulk payment batch (CSV or JSON)</td>
+                </tr>
+                <tr>
+                  <td>GET</td>
+                  <td>
+                    <code style="color: var(--cyan)">/v1/wallet/balance</code>
+                  </td>
+                  <td>Get unified USDC balance across all chains</td>
+                </tr>
+                <tr>
+                  <td>POST</td>
+                  <td><code style="color: var(--cyan)">/v1/refunds</code></td>
+                  <td>Issue a refund for a completed payment</td>
+                </tr>
+                <tr>
+                  <td>GET</td>
+                  <td>
+                    <code style="color: var(--cyan)">/v1/transactions</code>
+                  </td>
+                  <td>List transactions with filters (chain, type, date)</td>
+                </tr>
+                <tr>
+                  <td>POST</td>
+                  <td><code style="color: var(--cyan)">/v1/webhooks</code></td>
+                  <td>Register a webhook endpoint and subscribe to events</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 class="sub-title">Webhook Events</h3>
+          <div class="code-block">
+            <div class="code-label">Webhook Payload</div>
+            {<br />
+            &nbsp;&nbsp;<span class="ck">"event"</span>:
+            <span class="cs">"payment.completed"</span>,<br />
+            &nbsp;&nbsp;<span class="ck">"id"</span>:
+            <span class="cs">"evt_01HX..."</span>,<br />
+            &nbsp;&nbsp;<span class="ck">"created_at"</span>:
+            <span class="cs">"2026-05-10T14:32:00Z"</span>,<br />
+            &nbsp;&nbsp;<span class="ck">"data"</span>: {<br />
+            &nbsp;&nbsp;&nbsp;&nbsp;<span class="ck">"payment_id"</span>:
+            <span class="cs">"pay_01HX..."</span>,<br />
+            &nbsp;&nbsp;&nbsp;&nbsp;<span class="ck">"amount_usdc"</span>:
+            <span class="cv">250.00</span>,<br />
+            &nbsp;&nbsp;&nbsp;&nbsp;<span class="ck">"chain"</span>:
+            <span class="cs">"polygon"</span>,<br />
+            &nbsp;&nbsp;&nbsp;&nbsp;<span class="ck">"merchant_id"</span>:
+            <span class="cs">"mer_01HX..."</span>,<br />
+            &nbsp;&nbsp;&nbsp;&nbsp;<span class="ck">"token_in"</span>:
+            <span class="cs">"MATIC"</span>,<span class="cm">
+              // original token before auto-convert</span
+            ><br />
+            &nbsp;&nbsp;&nbsp;&nbsp;<span class="ck">"tx_hash"</span>:
+            <span class="cs">"0xabc..."</span><br />
+            &nbsp;&nbsp;}<br />
+            }
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Event</th>
+                  <th>Triggered When</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>
+                    <code style="color: var(--cyan)">payment.completed</code>
+                  </td>
+                  <td>Payment confirmed on-chain and USDC credited</td>
+                </tr>
+                <tr>
+                  <td>
+                    <code style="color: var(--cyan)">payment.failed</code>
+                  </td>
+                  <td>Payment attempt failed (slippage, gas, timeout)</td>
+                </tr>
+                <tr>
+                  <td><code style="color: var(--cyan)">invoice.paid</code></td>
+                  <td>Invoice fully settled</td>
+                </tr>
+                <tr>
+                  <td>
+                    <code style="color: var(--cyan)">invoice.overdue</code>
+                  </td>
+                  <td>Invoice past due date with unpaid balance</td>
+                </tr>
+                <tr>
+                  <td><code style="color: var(--cyan)">refund.issued</code></td>
+                  <td>Refund processed and USDC returned</td>
+                </tr>
+                <tr>
+                  <td>
+                    <code style="color: var(--cyan)">bridge.completed</code>
+                  </td>
+                  <td>CCTP bridge settled on destination chain</td>
+                </tr>
+                <tr>
+                  <td>
+                    <code style="color: var(--cyan)"
+                      >payroll.batch_completed</code
+                    >
+                  </td>
+                  <td>All recipients in a payroll batch paid</td>
+                </tr>
+                <tr>
+                  <td><code style="color: var(--cyan)">fraud.flagged</code></td>
+                  <td>AI Agent flagged a suspicious transaction</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <hr class="sec-divider" />
+
+        <!-- ── 16 ROADMAP ────────────────────────────────────────────────────────── -->
+        <section id="roadmap" class="section">
+          <div class="section-header">
+            <span class="section-num">16</span>
+            <h2 class="section-title">Product Roadmap</h2>
+          </div>
+
+          <div class="phases">
+            <div class="phase">
+              <div class="phase-marker">
+                <div
+                  class="phase-dot"
+                  style="background: var(--blue); color: var(--white)"
+                >
+                  1
+                </div>
+                <div class="phase-line"></div>
+              </div>
+              <div class="phase-content">
+                <div class="phase-label">
+                  Phase 1 — MVP <span class="badge badge-green">Q3 2026</span>
+                </div>
+                <div class="phase-desc">
+                  Core platform launch. Consumer wallet, merchant dashboard,
+                  basic invoice system, and Shopify plugin.
+                </div>
+                <div class="phase-items">
+                  Google Auth · Unified Wallet · Auto-Convert · On/Off Ramp ·
+                  Invoice · Shopify Plugin · Fraud Agent
+                </div>
+              </div>
+            </div>
+            <div class="phase">
+              <div class="phase-marker">
+                <div
+                  class="phase-dot"
+                  style="background: var(--cyan); color: #000"
+                >
+                  2
+                </div>
+                <div class="phase-line"></div>
+              </div>
+              <div class="phase-content">
+                <div class="phase-label">
+                  Phase 2 — Commerce
+                  <span class="badge badge-blue">Q4 2026</span>
+                </div>
+                <div class="phase-desc">
+                  Full e-commerce suite, bridge, split payments, and WooCommerce
+                  plugin.
+                </div>
+                <div class="phase-items">
+                  CCTP Bridge · Split Payment · WooCommerce Plugin · API + SDKs
+                  · Invoice AI Follow-Up Agent
+                </div>
+              </div>
+            </div>
+            <div class="phase">
+              <div class="phase-marker">
+                <div
+                  class="phase-dot"
+                  style="background: var(--purple); color: var(--white)"
+                >
+                  3
+                </div>
+                <div class="phase-line"></div>
+              </div>
+              <div class="phase-content">
+                <div class="phase-label">
+                  Phase 3 — Enterprise
+                  <span class="badge badge-purple">Q1 2027</span>
+                </div>
+                <div class="phase-desc">
+                  Payroll module, multi-sig approvals, AI insights, and mobile
+                  apps.
+                </div>
+                <div class="phase-items">
+                  Payroll + Bulk Pay · Multi-sig · Insights & Forecast Agent ·
+                  React Native App · White-label API
+                </div>
+              </div>
+            </div>
+            <div class="phase">
+              <div class="phase-marker">
+                <div
+                  class="phase-dot"
+                  style="background: var(--orange); color: var(--white)"
+                >
+                  4
+                </div>
+              </div>
+              <div class="phase-content">
+                <div class="phase-label">
+                  Phase 4 — Advanced
+                  <span class="badge badge-orange">Q2–Q3 2027</span>
+                </div>
+                <div class="phase-desc">
+                  Yield on idle USDC, AI-personalized merchant recommendations,
+                  QR payments for physical stores.
+                </div>
+                <div class="phase-items">
+                  USDC Yield (Aave) · QR POS Payments · Loyalty Points · AI
+                  Expense Categorization · Carbon Offset Micro-donations
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <h3 class="sub-title">Future Unique Features</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Feature</th>
+                  <th>Description</th>
+                  <th>Phase</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>USDC Yield</td>
+                  <td>
+                    Idle USDC in wallet earns yield via Aave / Circle Yield
+                    integration
+                  </td>
+                  <td><span class="badge badge-orange">4</span></td>
+                </tr>
+                <tr>
+                  <td>QR POS Payments</td>
+                  <td>
+                    Physical store checkout via QR scan — customer pays,
+                    merchant receives USDC
+                  </td>
+                  <td><span class="badge badge-orange">4</span></td>
+                </tr>
+                <tr>
+                  <td>AI Expense Categories</td>
+                  <td>
+                    Agent auto-tags transactions (Food, Travel, SaaS, Payroll)
+                    for merchant accounting
+                  </td>
+                  <td><span class="badge badge-purple">3</span></td>
+                </tr>
+                <tr>
+                  <td>Subscription Engine</td>
+                  <td>
+                    Recurring billing with auto-charge for SaaS and subscription
+                    merchants
+                  </td>
+                  <td><span class="badge badge-purple">3</span></td>
+                </tr>
+                <tr>
+                  <td>White-label SDK</td>
+                  <td>
+                    Other fintech companies embed AbabilPay under their own
+                    brand
+                  </td>
+                  <td><span class="badge badge-purple">3</span></td>
+                </tr>
+                <tr>
+                  <td>Carbon Offset Donations</td>
+                  <td>
+                    Micro-donation per transaction to carbon offset programs
+                    (ESG angle)
+                  </td>
+                  <td><span class="badge badge-orange">4</span></td>
+                </tr>
+                <tr>
+                  <td>Loyalty Points</td>
+                  <td>
+                    Consumers earn points for paying with AbabilPay; redeemable
+                    for fee discounts
+                  </td>
+                  <td><span class="badge badge-orange">4</span></td>
+                </tr>
+                <tr>
+                  <td>AI Price Recommendations</td>
+                  <td>
+                    Agent suggests optimal invoice pricing based on market and
+                    customer data
+                  </td>
+                  <td><span class="badge badge-orange">4</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="callout" style="margin-top: 40px; margin-bottom: 0">
+            <strong>One-Line Pitch:</strong> AbabilPay is Stripe for the crypto
+            economy — USDC-native, multichain, zero volatility risk for
+            merchants, with an AI agent layer that runs autonomously on top of
+            Supabase and Circle APIs.
+          </div>
+
+          <div style="height: 80px"></div>
+        </section>
       </div>
-    </div>
+      <!-- /content -->
+    </main>
 
-    <div class="agent-card red">
-      <div class="agent-name">🛡 Fraud Detection Agent</div>
-      <div class="agent-role">Real-time anomaly and risk detection</div>
-      <div class="agent-triggers">
-        <ul>
-          <li>Monitors all outgoing transactions in real-time</li>
-          <li>Flags unusual amounts vs. user history (pgvector similarity)</li>
-          <li>Detects new destination wallets on large transfers</li>
-          <li>Temporarily holds suspicious transfers for user confirmation</li>
-          <li>Scores each transaction 0–100 risk; logs to agent_logs</li>
-        </ul>
-      </div>
-    </div>
+    <script>
+      // Active nav highlight on scroll
+      const sections = document.querySelectorAll(".section");
+      const navItems = document.querySelectorAll(".nav-item");
 
-    <div class="agent-card purple">
-      <div class="agent-name">📊 Insights & Forecast Agent</div>
-      <div class="agent-role">Merchant analytics and cash flow forecasting</div>
-      <div class="agent-triggers">
-        <ul>
-          <li>Runs nightly analysis on merchant transaction data</li>
-          <li>Generates weekly revenue summary email</li>
-          <li>30-day cash flow forecast using transaction history</li>
-          <li>Detects top customers and revenue trends</li>
-          <li>Suggests optimal invoice timing based on payment patterns</li>
-        </ul>
-      </div>
-    </div>
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) {
+              navItems.forEach((n) => n.classList.remove("active"));
+              const active = document.querySelector(
+                `.nav-item[href="#${e.target.id}"]`,
+              );
+              if (active) active.classList.add("active");
+            }
+          });
+        },
+        { rootMargin: "-20% 0px -70% 0px" },
+      );
 
-    <div class="agent-card cyan">
-      <div class="agent-name">🌉 Bridge Route Agent</div>
-      <div class="agent-role">Optimal cross-chain route selection</div>
-      <div class="agent-triggers">
-        <ul>
-          <li>Called on every bridge initiation request</li>
-          <li>Fetches live gas prices across all supported chains</li>
-          <li>Calculates total cost (gas + CCTP fee) per route</li>
-          <li>Selects cheapest route meeting user's time requirement</li>
-          <li>Falls back gracefully if Circle CCTP is congested</li>
-        </ul>
-      </div>
-    </div>
+      sections.forEach((s) => observer.observe(s));
 
-  </div>
-
-  <h3 class="sub-title">Agent Memory (pgvector)</h3>
-  <p class="body">Each agent stores context as vector embeddings in the <code style="color:var(--cyan)">agent_memory</code> table using Supabase's pgvector extension. This enables semantic search over past transactions, user behavior patterns, and merchant history — giving agents long-term memory without expensive LLM context windows.</p>
-
-  <div class="code-block">
-    <div class="code-label">Supabase / pgvector</div>
-    <span class="cm">-- Agent stores a memory about user payment behavior</span><br>
-    <span class="ck">INSERT INTO</span> agent_memory (user_id, content, embedding)<br>
-    <span class="ck">VALUES</span> (<br>
-    &nbsp;&nbsp;<span class="cs">'user-uuid'</span>,<br>
-    &nbsp;&nbsp;<span class="cs">'User typically sends $200–500 USDC to 3 recurring wallets on Fridays'</span>,<br>
-    &nbsp;&nbsp;openai_embedding(<span class="cs">'user payment pattern...'</span>)<br>
-    );<br><br>
-    <span class="cm">-- Fraud agent queries: find similar past patterns</span><br>
-    <span class="ck">SELECT</span> content <span class="ck">FROM</span> agent_memory<br>
-    <span class="ck">WHERE</span> user_id = <span class="cs">'user-uuid'</span><br>
-    <span class="ck">ORDER BY</span> embedding <span class="cv">&lt;-&gt;</span> query_embedding<br>
-    <span class="ck">LIMIT</span> <span class="cv">5</span>;
-  </div>
-
-  <h3 class="sub-title">Agent Event Flow</h3>
-  <div class="flow">
-    <div class="flow-step">Supabase DB Event</div><div class="flow-arrow">→</div>
-    <div class="flow-step highlight">Edge Function Trigger</div><div class="flow-arrow">→</div>
-    <div class="flow-step">Orchestrator Agent</div><div class="flow-arrow">→</div>
-    <div class="flow-step highlight">Sub-Agent Invoked</div><div class="flow-arrow">→</div>
-    <div class="flow-step">Circle API / Email / Push</div><div class="flow-arrow">→</div>
-    <div class="flow-step highlight">agent_logs Written</div>
-  </div>
-</section>
-
-<hr class="sec-divider"/>
-
-<!-- ── 14 DATABASE ───────────────────────────────────────────────────────── -->
-<section id="database" class="section">
-  <div class="section-header">
-    <span class="section-num">14</span>
-    <h2 class="section-title">Supabase Database Schema</h2>
-  </div>
-  <p class="body">All application data lives in Supabase (PostgreSQL). Row Level Security (RLS) policies enforce that users only access their own data. Supabase Auth UID is the foreign key across all tables.</p>
-
-  <div class="table-wrap">
-    <table class="schema-table">
-      <thead><tr><th>Table</th><th>Key Columns</th><th>Purpose</th></tr></thead>
-      <tbody>
-        <tr><td>users</td><td>id, email, google_id, kyc_status, role, created_at</td><td>All user accounts with Google OAuth link</td></tr>
-        <tr><td>wallets</td><td>id, user_id, circle_wallet_id, chain, balance_usdc, updated_at</td><td>One row per wallet per chain per user</td></tr>
-        <tr><td>transactions</td><td>id, wallet_id, type, amount_usdc, token_in, chain, status, tx_hash, created_at</td><td>Every payment, swap, bridge, deposit event</td></tr>
-        <tr><td>invoices</td><td>id, merchant_id, customer_email, amount_usdc, status, due_date, pdf_url</td><td>Invoice lifecycle from draft to paid</td></tr>
-        <tr><td>invoice_items</td><td>id, invoice_id, description, quantity, unit_price_usdc</td><td>Line items per invoice</td></tr>
-        <tr><td>splits</td><td>id, created_by, total_usdc, description, status, expires_at</td><td>Group bill split sessions</td></tr>
-        <tr><td>split_participants</td><td>id, split_id, user_id, amount_usdc, paid_at</td><td>Individual payment status per participant</td></tr>
-        <tr><td>merchants</td><td>id, user_id, store_name, shopify_domain, api_key_hash, webhook_secret</td><td>Merchant profile and plugin config</td></tr>
-        <tr><td>payroll_batches</td><td>id, merchant_id, total_usdc, recipient_count, status, executed_at</td><td>Bulk payment batch jobs</td></tr>
-        <tr><td>payroll_items</td><td>id, batch_id, recipient_wallet, amount_usdc, status, tx_hash</td><td>Individual payroll line items</td></tr>
-        <tr><td>agent_logs</td><td>id, agent_type, action, context_json, result_json, risk_score, created_at</td><td>Full audit trail of every AI agent action</td></tr>
-        <tr><td>agent_memory</td><td>id, user_id, content, embedding vector(1536), created_at</td><td>pgvector embeddings for AI long-term memory</td></tr>
-        <tr><td>webhooks</td><td>id, merchant_id, url, events[], secret, last_status, last_fired_at</td><td>Merchant webhook subscriptions</td></tr>
-        <tr><td>notifications</td><td>id, user_id, type, message, read, created_at</td><td>In-app and push notification log</td></tr>
-        <tr><td>address_book</td><td>id, user_id, label, wallet_address, chain, created_at</td><td>User's saved recipient wallets</td></tr>
-      </tbody>
-    </table>
-  </div>
-
-  <div class="callout green">
-    <strong>Supabase Realtime:</strong> The <code>transactions</code>, <code>invoices</code>, <code>splits</code>, and <code>notifications</code> tables all have Realtime enabled. The frontend subscribes to user-scoped channels so balance and status updates appear instantly without any polling.
-  </div>
-</section>
-
-<hr class="sec-divider"/>
-
-<!-- ── 15 API ─────────────────────────────────────────────────────────────── -->
-<section id="api" class="section">
-  <div class="section-header">
-    <span class="section-num">15</span>
-    <h2 class="section-title">API & Webhooks</h2>
-  </div>
-
-  <h3 class="sub-title">Core API Endpoints</h3>
-  <div class="table-wrap">
-    <table>
-      <thead><tr><th>Method</th><th>Endpoint</th><th>Description</th></tr></thead>
-      <tbody>
-        <tr><td>POST</td><td><code style="color:var(--cyan)">/v1/payments/intent</code></td><td>Create a payment intent; returns payment link URL</td></tr>
-        <tr><td>GET</td><td><code style="color:var(--cyan)">/v1/payments/:id</code></td><td>Get payment status and details</td></tr>
-        <tr><td>POST</td><td><code style="color:var(--cyan)">/v1/invoices</code></td><td>Create a new invoice with line items</td></tr>
-        <tr><td>POST</td><td><code style="color:var(--cyan)">/v1/invoices/:id/send</code></td><td>Send invoice to customer via email</td></tr>
-        <tr><td>POST</td><td><code style="color:var(--cyan)">/v1/transfers</code></td><td>Send USDC to wallet address or email</td></tr>
-        <tr><td>POST</td><td><code style="color:var(--cyan)">/v1/bridge</code></td><td>Initiate cross-chain USDC bridge via CCTP</td></tr>
-        <tr><td>POST</td><td><code style="color:var(--cyan)">/v1/payroll/batch</code></td><td>Submit a bulk payment batch (CSV or JSON)</td></tr>
-        <tr><td>GET</td><td><code style="color:var(--cyan)">/v1/wallet/balance</code></td><td>Get unified USDC balance across all chains</td></tr>
-        <tr><td>POST</td><td><code style="color:var(--cyan)">/v1/refunds</code></td><td>Issue a refund for a completed payment</td></tr>
-        <tr><td>GET</td><td><code style="color:var(--cyan)">/v1/transactions</code></td><td>List transactions with filters (chain, type, date)</td></tr>
-        <tr><td>POST</td><td><code style="color:var(--cyan)">/v1/webhooks</code></td><td>Register a webhook endpoint and subscribe to events</td></tr>
-      </tbody>
-    </table>
-  </div>
-
-  <h3 class="sub-title">Webhook Events</h3>
-  <div class="code-block">
-    <div class="code-label">Webhook Payload</div>
-    {<br>
-    &nbsp;&nbsp;<span class="ck">"event"</span>: <span class="cs">"payment.completed"</span>,<br>
-    &nbsp;&nbsp;<span class="ck">"id"</span>: <span class="cs">"evt_01HX..."</span>,<br>
-    &nbsp;&nbsp;<span class="ck">"created_at"</span>: <span class="cs">"2026-05-10T14:32:00Z"</span>,<br>
-    &nbsp;&nbsp;<span class="ck">"data"</span>: {<br>
-    &nbsp;&nbsp;&nbsp;&nbsp;<span class="ck">"payment_id"</span>: <span class="cs">"pay_01HX..."</span>,<br>
-    &nbsp;&nbsp;&nbsp;&nbsp;<span class="ck">"amount_usdc"</span>: <span class="cv">250.00</span>,<br>
-    &nbsp;&nbsp;&nbsp;&nbsp;<span class="ck">"chain"</span>: <span class="cs">"polygon"</span>,<br>
-    &nbsp;&nbsp;&nbsp;&nbsp;<span class="ck">"merchant_id"</span>: <span class="cs">"mer_01HX..."</span>,<br>
-    &nbsp;&nbsp;&nbsp;&nbsp;<span class="ck">"token_in"</span>: <span class="cs">"MATIC"</span>,<span class="cm"> // original token before auto-convert</span><br>
-    &nbsp;&nbsp;&nbsp;&nbsp;<span class="ck">"tx_hash"</span>: <span class="cs">"0xabc..."</span><br>
-    &nbsp;&nbsp;}<br>
-    }
-  </div>
-
-  <div class="table-wrap">
-    <table>
-      <thead><tr><th>Event</th><th>Triggered When</th></tr></thead>
-      <tbody>
-        <tr><td><code style="color:var(--cyan)">payment.completed</code></td><td>Payment confirmed on-chain and USDC credited</td></tr>
-        <tr><td><code style="color:var(--cyan)">payment.failed</code></td><td>Payment attempt failed (slippage, gas, timeout)</td></tr>
-        <tr><td><code style="color:var(--cyan)">invoice.paid</code></td><td>Invoice fully settled</td></tr>
-        <tr><td><code style="color:var(--cyan)">invoice.overdue</code></td><td>Invoice past due date with unpaid balance</td></tr>
-        <tr><td><code style="color:var(--cyan)">refund.issued</code></td><td>Refund processed and USDC returned</td></tr>
-        <tr><td><code style="color:var(--cyan)">bridge.completed</code></td><td>CCTP bridge settled on destination chain</td></tr>
-        <tr><td><code style="color:var(--cyan)">payroll.batch_completed</code></td><td>All recipients in a payroll batch paid</td></tr>
-        <tr><td><code style="color:var(--cyan)">fraud.flagged</code></td><td>AI Agent flagged a suspicious transaction</td></tr>
-      </tbody>
-    </table>
-  </div>
-</section>
-
-<hr class="sec-divider"/>
-
-<!-- ── 16 ROADMAP ────────────────────────────────────────────────────────── -->
-<section id="roadmap" class="section">
-  <div class="section-header">
-    <span class="section-num">16</span>
-    <h2 class="section-title">Product Roadmap</h2>
-  </div>
-
-  <div class="phases">
-    <div class="phase">
-      <div class="phase-marker">
-        <div class="phase-dot" style="background:var(--blue);color:var(--white)">1</div>
-        <div class="phase-line"></div>
-      </div>
-      <div class="phase-content">
-        <div class="phase-label">Phase 1 — MVP <span class="badge badge-green">Q3 2026</span></div>
-        <div class="phase-desc">Core platform launch. Consumer wallet, merchant dashboard, basic invoice system, and Shopify plugin.</div>
-        <div class="phase-items">Google Auth · Unified Wallet · Auto-Convert · On/Off Ramp · Invoice · Shopify Plugin · Fraud Agent</div>
-      </div>
-    </div>
-    <div class="phase">
-      <div class="phase-marker">
-        <div class="phase-dot" style="background:var(--cyan);color:#000">2</div>
-        <div class="phase-line"></div>
-      </div>
-      <div class="phase-content">
-        <div class="phase-label">Phase 2 — Commerce <span class="badge badge-blue">Q4 2026</span></div>
-        <div class="phase-desc">Full e-commerce suite, bridge, split payments, and WooCommerce plugin.</div>
-        <div class="phase-items">CCTP Bridge · Split Payment · WooCommerce Plugin · API + SDKs · Invoice AI Follow-Up Agent</div>
-      </div>
-    </div>
-    <div class="phase">
-      <div class="phase-marker">
-        <div class="phase-dot" style="background:var(--purple);color:var(--white)">3</div>
-        <div class="phase-line"></div>
-      </div>
-      <div class="phase-content">
-        <div class="phase-label">Phase 3 — Enterprise <span class="badge badge-purple">Q1 2027</span></div>
-        <div class="phase-desc">Payroll module, multi-sig approvals, AI insights, and mobile apps.</div>
-        <div class="phase-items">Payroll + Bulk Pay · Multi-sig · Insights & Forecast Agent · React Native App · White-label API</div>
-      </div>
-    </div>
-    <div class="phase">
-      <div class="phase-marker">
-        <div class="phase-dot" style="background:var(--orange);color:var(--white)">4</div>
-      </div>
-      <div class="phase-content">
-        <div class="phase-label">Phase 4 — Advanced <span class="badge badge-orange">Q2–Q3 2027</span></div>
-        <div class="phase-desc">Yield on idle USDC, AI-personalized merchant recommendations, QR payments for physical stores.</div>
-        <div class="phase-items">USDC Yield (Aave) · QR POS Payments · Loyalty Points · AI Expense Categorization · Carbon Offset Micro-donations</div>
-      </div>
-    </div>
-  </div>
-
-  <h3 class="sub-title">Future Unique Features</h3>
-  <div class="table-wrap">
-    <table>
-      <thead><tr><th>Feature</th><th>Description</th><th>Phase</th></tr></thead>
-      <tbody>
-        <tr><td>USDC Yield</td><td>Idle USDC in wallet earns yield via Aave / Circle Yield integration</td><td><span class="badge badge-orange">4</span></td></tr>
-        <tr><td>QR POS Payments</td><td>Physical store checkout via QR scan — customer pays, merchant receives USDC</td><td><span class="badge badge-orange">4</span></td></tr>
-        <tr><td>AI Expense Categories</td><td>Agent auto-tags transactions (Food, Travel, SaaS, Payroll) for merchant accounting</td><td><span class="badge badge-purple">3</span></td></tr>
-        <tr><td>Subscription Engine</td><td>Recurring billing with auto-charge for SaaS and subscription merchants</td><td><span class="badge badge-purple">3</span></td></tr>
-        <tr><td>White-label SDK</td><td>Other fintech companies embed CirclePay under their own brand</td><td><span class="badge badge-purple">3</span></td></tr>
-        <tr><td>Carbon Offset Donations</td><td>Micro-donation per transaction to carbon offset programs (ESG angle)</td><td><span class="badge badge-orange">4</span></td></tr>
-        <tr><td>Loyalty Points</td><td>Consumers earn points for paying with CirclePay; redeemable for fee discounts</td><td><span class="badge badge-orange">4</span></td></tr>
-        <tr><td>AI Price Recommendations</td><td>Agent suggests optimal invoice pricing based on market and customer data</td><td><span class="badge badge-orange">4</span></td></tr>
-      </tbody>
-    </table>
-  </div>
-
-  <div class="callout" style="margin-top:40px; margin-bottom:0;">
-    <strong>One-Line Pitch:</strong> CirclePay is Stripe for the crypto economy — USDC-native, multichain, zero volatility risk for merchants, with an AI agent layer that runs autonomously on top of Supabase and Circle APIs.
-  </div>
-
-  <div style="height:80px;"></div>
-</section>
-
-</div><!-- /content -->
-</main>
-
-<script>
-// Active nav highlight on scroll
-const sections = document.querySelectorAll('.section');
-const navItems = document.querySelectorAll('.nav-item');
-
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach(e => {
-    if (e.isIntersecting) {
-      navItems.forEach(n => n.classList.remove('active'));
-      const active = document.querySelector(`.nav-item[href="#${e.target.id}"]`);
-      if (active) active.classList.add('active');
-    }
-  });
-}, { rootMargin: '-20% 0px -70% 0px' });
-
-sections.forEach(s => observer.observe(s));
-
-navItems.forEach(item => {
-  item.addEventListener('click', e => {
-    const href = item.getAttribute('href');
-    if (href && href.startsWith('#')) {
-      e.preventDefault();
-      document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' });
-    }
-  });
-});
-</script>
-
-</body>
+      navItems.forEach((item) => {
+        item.addEventListener("click", (e) => {
+          const href = item.getAttribute("href");
+          if (href && href.startsWith("#")) {
+            e.preventDefault();
+            document
+              .querySelector(href)
+              ?.scrollIntoView({ behavior: "smooth" });
+          }
+        });
+      });
+    </script>
+  </body>
 </html>
